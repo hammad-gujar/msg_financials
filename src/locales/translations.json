@@ -1,0 +1,315 @@
+{
+  "common": {
+    "readMore":     { "en": "Read More",            "ur": "مزید پڑھیں" },
+    "save":         { "en": "Save",                 "ur": "محفوظ کریں" },
+    "cancel":       { "en": "Cancel",               "ur": "منسوخ" },
+    "delete":       { "en": "Delete",               "ur": "حذف کریں" },
+    "edit":         { "en": "Edit",                 "ur": "ترمیم" },
+    "create":       { "en": "Create",               "ur": "بنائیں" },
+    "publish":      { "en": "Publish",              "ur": "شائع کریں" },
+    "unpublish":    { "en": "Unpublish",            "ur": "واپس لیں" },
+    "draft":        { "en": "Draft",                "ur": "مسودہ" },
+    "published":    { "en": "Published",            "ur": "شائع شدہ" },
+    "active":       { "en": "Active",               "ur": "فعال" },
+    "inactive":     { "en": "Inactive",             "ur": "غیر فعال" },
+    "loading":      { "en": "Loading…",             "ur": "لوڈ ہو رہا ہے…" },
+    "error":        { "en": "Something went wrong.", "ur": "کچھ غلط ہو گیا۔" },
+    "noData":       { "en": "Nothing here yet.",    "ur": "ابھی کچھ نہیں ہے۔" },
+    "back":         { "en": "Back",                 "ur": "واپس" },
+    "actions":      { "en": "Actions",              "ur": "اقدامات" },
+    "confirm":      { "en": "Are you sure?",        "ur": "کیا آپ مطمئن ہیں؟" },
+    "yes":          { "en": "Yes",                  "ur": "ہاں" },
+    "no":           { "en": "No",                   "ur": "نہیں" }
+  },
+
+  "nav": {
+    "home":         { "en": "Home",                 "ur": "ہوم" },
+    "marketPulse":  { "en": "Market Pulse",         "ur": "مارکیٹ پلس" },
+    "blog":         { "en": "Blog",                 "ur": "بلاگ" },
+    "courses":      { "en": "Courses",              "ur": "کورسز" },
+    "signals":      { "en": "Signals",              "ur": "سگنلز" },
+    "dashboard":    { "en": "Dashboard",            "ur": "ڈیش بورڈ" },
+    "login":        { "en": "Login",                "ur": "لاگ ان" },
+    "logout":       { "en": "Logout",               "ur": "لاگ آؤٹ" },
+    "adminPanel":   { "en": "Admin Panel",          "ur": "ایڈمن پینل" },
+    "subscribe":    { "en": "Subscribe",            "ur": "سبسکرائب کریں" }
+  },
+
+  "hero": {
+    "headline":     { "en": "Master the Markets with MSG Financials", "ur": "MSG Financials کے ساتھ مارکیٹ پر عبور حاصل کریں" },
+    "subtext":      { "en": "Mandi Bahauddin's professional trading & financial education centre — Online & physical classes.", "ur": "منڈی بہاؤالدین کا پیشہ ورانہ ٹریڈنگ اور مالیاتی تعلیم مرکز — آن لائن اور فزیکل کلاسز۔" },
+    "ctaPrimary":   { "en": "Start Learning",       "ur": "سیکھنا شروع کریں" },
+    "ctaSecondary": { "en": "Daily Forecast",       "ur": "روزانہ پیشگوئی" },
+    "visitOffice":  { "en": "Visit Office",         "ur": "آفس آئیں" }
+  },
+
+  "video": {
+    "sectionTitle": { "en": "Today's Gold Forecast", "ur": "آج کی گولڈ پیشگوئی" },
+    "watchLater":   { "en": "Watch Later",          "ur": "بعد میں دیکھیں" },
+    "share":        { "en": "Share",                "ur": "شیئر کریں" }
+  },
+
+  "services": {
+    "sectionTitle": { "en": "Services",             "ur": "خدمات" },
+    "courses": {
+      "title":      { "en": "Trading Courses",      "ur": "ٹریڈنگ کورسز" },
+      "desc":       { "en": "Beginner to Pro. Online & physical classes.", "ur": "ابتدائی سے پرو تک۔ آن لائن اور فزیکل کلاسز۔" },
+      "cta":        { "en": "View Courses",         "ur": "کورسز دیکھیں" }
+    },
+    "signals": {
+      "title":      { "en": "Daily Signals & Analysis", "ur": "روزانہ سگنلز اور تجزیہ" },
+      "desc":       { "en": "Accurate Gold & Forex forecasts.", "ur": "درست گولڈ اور فاریکس پیشگوئیاں۔" },
+      "cta":        { "en": "Subscribe",            "ur": "سبسکرائب کریں" }
+    },
+    "copyTrading": {
+      "title":      { "en": "Copy Trading",         "ur": "کاپی ٹریڈنگ" },
+      "desc":       { "en": "Automate your trades with our master account.", "ur": "ہمارے ماسٹر اکاؤنٹ کے ساتھ اپنی ٹریڈز خودکار بنائیں۔" },
+      "cta":        { "en": "Join Now",             "ur": "ابھی شامل ہوں" }
+    },
+    "liveTools": {
+      "title":      { "en": "Live Market Tools",    "ur": "لائیو مارکیٹ ٹولز" },
+      "desc":       { "en": "Real-time charts & economic calendar.", "ur": "ریئل ٹائم چارٹس اور اقتصادی کیلنڈر۔" },
+      "cta":        { "en": "Access Tools",         "ur": "ٹولز تک رسائی" }
+    }
+  },
+
+  "liveMarket": {
+    "sectionTitle": { "en": "Live Market",          "ur": "لائیو مارکیٹ" },
+    "chartTitle":   { "en": "Gold / USD — Live Chart", "ur": "گولڈ / ڈالر — لائیو چارٹ" },
+    "marketHours":  { "en": "Market Hours Clock",   "ur": "مارکیٹ اوقات" },
+    "economicCal":  { "en": "Economic Calendar",    "ur": "اقتصادی کیلنڈر" }
+  },
+
+  "latestAnalysis": {
+    "sectionTitle": { "en": "Latest Analysis",      "ur": "تازہ ترین تجزیہ" },
+    "viewAll":      { "en": "View All Posts",        "ur": "تمام پوسٹس دیکھیں" }
+  },
+
+  "mentor": {
+    "sectionTitle": { "en": "Meet Your Mentor",     "ur": "اپنے استاد سے ملیں" },
+    "name":         { "en": "Muhammad Saad",        "ur": "محمد سعد" },
+    "bio":          { "en": "Founder of MSG Financials. 5 years of professional trading experience. His mission is your financial freedom.", "ur": "MSG Financials کے بانی۔ ۵ سال کا پیشہ ورانہ ٹریڈنگ تجربہ۔ ان کا مشن آپ کو مالی آزادی دلانا ہے۔" }
+  },
+
+  "blog": {
+    "pageTitle":    { "en": "Blog",                 "ur": "بلاگ" },
+    "pageSubtext":  { "en": "Market analysis, forecasts, and trading education.", "ur": "مارکیٹ تجزیہ، پیشگوئیاں، اور ٹریڈنگ تعلیم۔" },
+    "noPostsFound": { "en": "No posts found.",      "ur": "کوئی پوسٹ نہیں ملی۔" },
+    "category": {
+      "analysis":   { "en": "Analysis",            "ur": "تجزیہ" },
+      "forecast":   { "en": "Forecast",            "ur": "پیشگوئی" },
+      "education":  { "en": "Education",           "ur": "تعلیم" }
+    }
+  },
+
+  "courses": {
+    "pageTitle":      { "en": "Courses",            "ur": "کورسز" },
+    "pageSubtext":    { "en": "From beginner to professional — learn at your pace.", "ur": "ابتدائی سے پیشہ ور تک — اپنی رفتار سے سیکھیں۔" },
+    "free":           { "en": "Free",               "ur": "مفت" },
+    "enroll":         { "en": "Enroll Now",         "ur": "ابھی داخلہ لیں" },
+    "noCoursesFound": { "en": "No courses available yet.", "ur": "ابھی کوئی کورس دستیاب نہیں۔" },
+    "mode": {
+      "online":       { "en": "Online",             "ur": "آن لائن" },
+      "physical":     { "en": "Physical",           "ur": "فزیکل" },
+      "both":         { "en": "Online & Physical",  "ur": "آن لائن اور فزیکل" }
+    },
+    "modal": {
+      "howToEnroll":    { "en": "How to Enroll",        "ur": "داخلہ کیسے لیں" },
+      "courseDetails":  { "en": "Course Details",       "ur": "کورس کی تفصیل" },
+      "price":          { "en": "Course Fee",           "ur": "کورس فیس" },
+      "freePrice":      { "en": "Free — No payment required", "ur": "مفت — کوئی ادائیگی نہیں" },
+      "paymentDetails": { "en": "Payment Details",      "ur": "ادائیگی کی تفصیلات" },
+      "whatsapp":       { "en": "WhatsApp / Call",      "ur": "واٹس ایپ / کال" },
+      "freeStep1":      { "en": "This course is completely free.", "ur": "یہ کورس مکمل طور پر مفت ہے۔" },
+      "freeStep2":      { "en": "Contact us on WhatsApp to get your login credentials.", "ur": "لاگ ان تفصیلات حاصل کرنے کے لیے واٹس ایپ پر ہم سے رابطہ کریں۔" },
+      "step1": {
+        "title":        { "en": "Step 1 — Contact Us",  "ur": "مرحلہ ۱ — ہم سے رابطہ کریں" },
+        "desc":         { "en": "Send us a WhatsApp message with your name and this course title.", "ur": "اپنا نام اور اس کورس کا نام لکھ کر واٹس ایپ میسج بھیجیں۔" }
+      },
+      "step2": {
+        "title":        { "en": "Step 2 — Make Payment", "ur": "مرحلہ ۲ — ادائیگی کریں" },
+        "desc":         { "en": "Transfer the fee via bank transfer, Easypaisa, or JazzCash to the account below and send a screenshot as confirmation.", "ur": "بینک ٹرانسفر، ایزی پیسہ یا جاز کیش کے ذریعے فیس منتقل کریں اور اسکرین شاٹ بھیجیں۔" }
+      },
+      "step3": {
+        "title":        { "en": "Step 3 — Get Access",   "ur": "مرحلہ ۳ — رسائی حاصل کریں" },
+        "desc":         { "en": "Once payment is confirmed, we will create your account and share login credentials within 24 hours.", "ur": "ادائیگی کی تصدیق کے بعد ہم 24 گھنٹوں کے اندر آپ کا اکاؤنٹ بنا کر لاگ ان تفصیلات شیئر کریں گے۔" }
+      }
+    }
+  },
+
+  "subscribe": {
+    "pageTitle":         { "en": "Subscribe to Signals",         "ur": "سگنلز کے لیے سبسکرائب کریں" },
+    "pageSubtext":       { "en": "Fill in your details and make payment. Our team will create your account within 24 hours.", "ur": "اپنی تفصیلات بھریں اور ادائیگی کریں۔ ہماری ٹیم 24 گھنٹوں میں آپ کا اکاؤنٹ بنائے گی۔" },
+    "howItWorks":        { "en": "How It Works",                 "ur": "یہ کیسے کام کرتا ہے" },
+    "step1": {
+      "title":           { "en": "Step 1 — Fill the Form",       "ur": "مرحلہ ۱ — فارم بھریں" },
+      "desc":            { "en": "Enter your name, email, WhatsApp number, and select a plan.", "ur": "اپنا نام، ای میل، واٹس ایپ نمبر درج کریں اور پلان منتخب کریں۔" }
+    },
+    "step2": {
+      "title":           { "en": "Step 2 — Make Payment",        "ur": "مرحلہ ۲ — ادائیگی کریں" },
+      "desc":            { "en": "Transfer the subscription fee via bank, Easypaisa, or JazzCash and send a screenshot on WhatsApp.", "ur": "بینک، ایزی پیسہ یا جاز کیش کے ذریعے فیس ادا کریں اور واٹس ایپ پر اسکرین شاٹ بھیجیں۔" }
+    },
+    "step3": {
+      "title":           { "en": "Step 3 — Get Access",          "ur": "مرحلہ ۳ — رسائی حاصل کریں" },
+      "desc":            { "en": "After payment confirmation, we will create your account and send login details within 24 hours.", "ur": "ادائیگی کی تصدیق کے بعد 24 گھنٹوں میں اکاؤنٹ بنا کر لاگ ان تفصیلات بھیجی جائیں گی۔" }
+    },
+    "paymentDetails":    { "en": "Payment Details",              "ur": "ادائیگی کی تفصیلات" },
+    "pricing":           { "en": "Subscription Pricing",         "ur": "سبسکرپشن قیمت" },
+    "monthly":           { "en": "Monthly",                      "ur": "ماہانہ" },
+    "yearly":            { "en": "Yearly",                       "ur": "سالانہ" },
+    "perMonth":          { "en": "per month",                    "ur": "فی مہینہ" },
+    "perYear":           { "en": "per year",                     "ur": "فی سال" },
+    "formTitle":         { "en": "Registration Form",            "ur": "رجسٹریشن فارم" },
+    "fullName":          { "en": "Full Name",                    "ur": "پورا نام" },
+    "fullNamePlaceholder":{ "en": "e.g. Muhammad Ali",          "ur": "مثلاً محمد علی" },
+    "email":             { "en": "Email Address",                "ur": "ای میل ایڈریس" },
+    "whatsapp":          { "en": "WhatsApp Number",              "ur": "واٹس ایپ نمبر" },
+    "city":              { "en": "City",                         "ur": "شہر" },
+    "cityPlaceholder":   { "en": "e.g. Mandi Bahauddin",        "ur": "مثلاً منڈی بہاؤالدین" },
+    "selectPlan":        { "en": "Select Plan",                  "ur": "پلان منتخب کریں" },
+    "message":           { "en": "Message (optional)",           "ur": "پیغام (اختیاری)" },
+    "messagePlaceholder":{ "en": "Any questions or special requests…", "ur": "کوئی سوال یا خصوصی درخواست…" },
+    "totalDue":          { "en": "Total Due",                    "ur": "کل رقم" },
+    "submitBtn":         { "en": "Submit Registration",          "ur": "رجسٹریشن جمع کریں" },
+    "submitting":        { "en": "Submitting…",                  "ur": "جمع ہو رہا ہے…" },
+    "errorRequired":     { "en": "Please fill in all required fields.", "ur": "براہ کرم تمام ضروری فیلڈز پُر کریں۔" },
+    "successTitle":      { "en": "Registration Submitted!",      "ur": "رجسٹریشن جمع ہو گئی!" },
+    "successDesc":       { "en": "Thank you! Our team will contact you on WhatsApp within 24 hours to confirm your payment and activate your account.", "ur": "شکریہ! ہماری ٹیم 24 گھنٹوں میں واٹس ایپ پر آپ سے رابطہ کرے گی۔" },
+    "whatsappCta":       { "en": "Send Payment Screenshot on WhatsApp", "ur": "واٹس ایپ پر ادائیگی کا اسکرین شاٹ بھیجیں" },
+    "whatsappMessage":   { "en": "Hi, I have submitted a subscription registration on MSG Financials. Please confirm my payment.", "ur": "السلام علیکم، میں نے MSG Financials پر سبسکرپشن رجسٹریشن جمع کرائی ہے۔ براہ کرم ادائیگی کی تصدیق کریں۔" }
+  },
+
+  "signals": {
+    "pageTitle":    { "en": "Trading Signals",      "ur": "ٹریڈنگ سگنلز" },
+    "pageSubtext":  { "en": "Live Gold & Forex signals from our analysts.", "ur": "ہمارے تجزیہ کاروں کی طرف سے گولڈ اور فاریکس سگنلز۔" },
+    "gated":        { "en": "Subscribe to access trading signals.", "ur": "ٹریڈنگ سگنلز تک رسائی کے لیے سبسکرائب کریں۔" },
+    "disabled":     { "en": "Signals are temporarily unavailable. Check back soon.", "ur": "سگنلز عارضی طور پر دستیاب نہیں ہیں۔ جلد واپس آئیں۔" },
+    "noSignals":    { "en": "No active signals at the moment.", "ur": "ابھی کوئی فعال سگنل نہیں ہے۔" },
+    "asset":        { "en": "Asset",                "ur": "اثاثہ" },
+    "direction":    { "en": "Direction",            "ur": "سمت" },
+    "buy":          { "en": "BUY",                  "ur": "خریدیں" },
+    "sell":         { "en": "SELL",                 "ur": "بیچیں" },
+    "entry":        { "en": "Entry",                "ur": "داخلہ" },
+    "stopLoss":     { "en": "Stop Loss",            "ur": "اسٹاپ لوس" },
+    "takeProfit":   { "en": "Take Profit",          "ur": "منافع" },
+    "status": {
+      "active":     { "en": "Active",               "ur": "فعال" },
+      "closed":     { "en": "Closed",               "ur": "بند" },
+      "cancelled":  { "en": "Cancelled",            "ur": "منسوخ" }
+    },
+    "result": {
+      "win":        { "en": "Win",                  "ur": "جیت" },
+      "loss":       { "en": "Loss",                 "ur": "نقصان" },
+      "breakeven":  { "en": "Breakeven",            "ur": "برابری" }
+    }
+  },
+
+  "auth": {
+    "loginTitle":       { "en": "Welcome Back",         "ur": "خوش آمدید" },
+    "loginSubtext":     { "en": "Sign in to your account.", "ur": "اپنے اکاؤنٹ میں سائن ان کریں۔" },
+    "email":            { "en": "Email",                "ur": "ای میل" },
+    "password":         { "en": "Password",             "ur": "پاس ورڈ" },
+    "loginBtn":         { "en": "Sign In",              "ur": "سائن ان" },
+    "loggingIn":        { "en": "Signing in…",          "ur": "سائن ان ہو رہا ہے…" },
+    "invalidCreds":     { "en": "Invalid email or password.", "ur": "غلط ای میل یا پاس ورڈ۔" },
+    "changePassword":   { "en": "Change Password",      "ur": "پاس ورڈ تبدیل کریں" },
+    "newPassword":      { "en": "New Password",         "ur": "نیا پاس ورڈ" },
+    "confirmPassword":  { "en": "Confirm Password",     "ur": "پاس ورڈ کی تصدیق" },
+    "passwordMismatch": { "en": "Passwords do not match.", "ur": "پاس ورڈز مطابقت نہیں رکھتے۔" },
+    "passwordUpdated":  { "en": "Password updated successfully.", "ur": "پاس ورڈ کامیابی سے اپڈیٹ ہوا۔" }
+  },
+
+  "dashboard": {
+    "pageTitle":      { "en": "My Dashboard",         "ur": "میرا ڈیش بورڈ" },
+    "hello":          { "en": "Hello",                "ur": "ہیلو" },
+    "membership":     { "en": "Membership Status",    "ur": "رکنیت کی حیثیت" },
+    "subscribed":     { "en": "Active Subscriber",    "ur": "فعال سبسکرائبر" },
+    "notSubscribed":  { "en": "No Active Subscription", "ur": "کوئی فعال سبسکرپشن نہیں" },
+    "expiresOn":      { "en": "Expires on",           "ur": "میعاد ختم" },
+    "billingCycle":   { "en": "Billing Cycle",        "ur": "بلنگ سائیکل" },
+    "monthly":        { "en": "Monthly",              "ur": "ماہانہ" },
+    "yearly":         { "en": "Yearly",               "ur": "سالانہ" },
+    "subscribePrompt":{ "en": "Contact us to subscribe and get full access.", "ur": "مکمل رسائی کے لیے ہم سے رابطہ کریں۔" },
+    "accessSignals":  { "en": "Access Signals",       "ur": "سگنلز تک رسائی" }
+  },
+
+  "footer": {
+    "tagline":    { "en": "Master the Markets.",  "ur": "مارکیٹ پر عبور حاصل کریں۔" },
+    "quickLinks": { "en": "Quick Links",          "ur": "فوری لنکس" },
+    "contactInfo":{ "en": "Contact Info",         "ur": "رابطہ معلومات" },
+    "socialIcons":{ "en": "Follow Us",            "ur": "ہمیں فالو کریں" },
+    "riskWarning":{ "en": "Risk Warning",         "ur": "خطرے کی تنبیہ" },
+    "riskText":   { "en": "Trading involves risk. Past performance is not indicative of future results. Only trade with money you can afford to lose.", "ur": "ٹریڈنگ میں خطرہ شامل ہے۔ ماضی کی کارکردگی مستقبل کے نتائج کی ضمانت نہیں۔ صرف وہ رقم لگائیں جو آپ کھو سکتے ہیں۔" },
+    "copyright":  { "en": "© 2025 MSG Financials. All rights reserved.", "ur": "© ۲۰۲۵ MSG Financials۔ جملہ حقوق محفوظ ہیں۔" },
+    "address":    { "en": "Sultan Plaza, Mandi Bahauddin", "ur": "سلطان پلازہ، منڈی بہاؤالدین" },
+    "phone":      { "en": "Phone",                "ur": "فون" },
+    "email":      { "en": "Email",                "ur": "ای میل" }
+  },
+
+  "admin": {
+    "sidebarTitle":  { "en": "Admin Panel",         "ur": "ایڈمن پینل" },
+    "dashboard":     { "en": "Dashboard",           "ur": "ڈیش بورڈ" },
+    "posts":         { "en": "Blog Posts",          "ur": "بلاگ پوسٹس" },
+    "courses":       { "en": "Courses",             "ur": "کورسز" },
+    "signals":       { "en": "Signals",             "ur": "سگنلز" },
+    "videos":        { "en": "Videos",              "ur": "ویڈیوز" },
+    "users":         { "en": "Users",               "ur": "صارفین" },
+    "subscriptions": { "en": "Subscriptions",       "ur": "سبسکرپشنز" },
+    "settings":      { "en": "Settings",            "ur": "ترتیبات" },
+    "featureFlags":  { "en": "Feature Flags",       "ur": "فیچر فلیگز" },
+    "pricingPlan":   { "en": "Pricing Plan",        "ur": "قیمت پلان" },
+    "newPost":       { "en": "New Post",            "ur": "نئی پوسٹ" },
+    "newSignal":     { "en": "New Signal",          "ur": "نیا سگنل" },
+    "newCourse":     { "en": "New Course",          "ur": "نیا کورس" },
+    "newUser":       { "en": "New User",            "ur": "نیا صارف" },
+    "newVideo":      { "en": "New Video",           "ur": "نئی ویڈیو" },
+    "newSubscription":{ "en": "New Subscription",  "ur": "نئی سبسکرپشن" },
+    "revokeAccess":  { "en": "Revoke Access",       "ur": "رسائی منسوخ کریں" },
+    "grantAccess":   { "en": "Grant Access",        "ur": "رسائی دیں" },
+    "stats": {
+      "totalUsers":       { "en": "Total Users",          "ur": "کل صارفین" },
+      "activeSubscribers":{ "en": "Active Subscribers",   "ur": "فعال سبسکرائبرز" },
+      "publishedPosts":   { "en": "Published Posts",      "ur": "شائع شدہ پوسٹس" },
+      "activeSignals":    { "en": "Active Signals",       "ur": "فعال سگنلز" }
+    },
+    "fields": {
+      "titleEn":      { "en": "Title (English)",    "ur": "عنوان (انگریزی)" },
+      "titleUr":      { "en": "Title (Urdu)",       "ur": "عنوان (اردو)" },
+      "bodyEn":       { "en": "Body (English)",     "ur": "متن (انگریزی)" },
+      "bodyUr":       { "en": "Body (Urdu)",        "ur": "متن (اردو)" },
+      "excerptEn":    { "en": "Excerpt (English)",  "ur": "خلاصہ (انگریزی)" },
+      "excerptUr":    { "en": "Excerpt (Urdu)",     "ur": "خلاصہ (اردو)" },
+      "slug":         { "en": "Slug (URL)",         "ur": "سلگ (یو آر ایل)" },
+      "category":     { "en": "Category",           "ur": "زمرہ" },
+      "coverImage":   { "en": "Cover Image",        "ur": "سرورق تصویر" },
+      "status":       { "en": "Status",             "ur": "حیثیت" },
+      "asset":        { "en": "Asset (e.g. XAUUSD)", "ur": "اثاثہ (مثلاً XAUUSD)" },
+      "direction":    { "en": "Direction",          "ur": "سمت" },
+      "entry":        { "en": "Entry Price",        "ur": "داخلہ قیمت" },
+      "sl":           { "en": "Stop Loss",          "ur": "اسٹاپ لوس" },
+      "tp1":          { "en": "Take Profit 1",      "ur": "منافع ۱" },
+      "tp2":          { "en": "Take Profit 2",      "ur": "منافع ۲" },
+      "tp3":          { "en": "Take Profit 3",      "ur": "منافع ۳" },
+      "notesEn":      { "en": "Notes (English)",    "ur": "نوٹس (انگریزی)" },
+      "notesUr":      { "en": "Notes (Urdu)",       "ur": "نوٹس (اردو)" },
+      "result":       { "en": "Result",             "ur": "نتیجہ" },
+      "fullName":     { "en": "Full Name",          "ur": "پورا نام" },
+      "email":        { "en": "Email",              "ur": "ای میل" },
+      "password":     { "en": "Password",           "ur": "پاس ورڈ" },
+      "role":         { "en": "Role",               "ur": "کردار" },
+      "isActive":     { "en": "Account Active",     "ur": "اکاؤنٹ فعال" },
+      "youtubeId":    { "en": "YouTube Video ID",   "ur": "یوٹیوب ویڈیو آئی ڈی" },
+      "placement":    { "en": "Placement",          "ur": "جگہ" },
+      "billingCycle": { "en": "Billing Cycle",      "ur": "بلنگ سائیکل" },
+      "startsAt":     { "en": "Start Date",         "ur": "شروع کی تاریخ" },
+      "expiresAt":    { "en": "Expiry Date",        "ur": "میعاد ختم کی تاریخ" },
+      "notes":        { "en": "Admin Notes",        "ur": "ایڈمن نوٹس" },
+      "monthlyPrice": { "en": "Monthly Price (PKR)", "ur": "ماہانہ قیمت (PKR)" },
+      "yearlyPrice":  { "en": "Yearly Price (PKR)", "ur": "سالانہ قیمت (PKR)" }
+    },
+    "flags": {
+      "signalsEnabled": { "en": "Trading Signals",  "ur": "ٹریڈنگ سگنلز" },
+      "enabledDesc":    { "en": "When ON, subscribed members can view signals. When OFF, all members see a coming-soon message.", "ur": "آن ہونے پر سبسکرائب شدہ اراکین سگنلز دیکھ سکتے ہیں۔ آف ہونے پر تمام اراکین جلد آنے کا پیغام دیکھتے ہیں۔" }
+    }
+  }
+}
