@@ -7,13 +7,13 @@ import type { Locale } from './TranslationContext'
  * Usage:
  *   localize(post, 'title', locale)  →  post.title_ur || post.title_en
  */
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-export function localize(
-  obj: any,
+export function localize<T extends object>(
+  obj: T,
   field: string,
   locale: Locale
 ): string {
-  const localeValue = obj?.[`${field}_${locale}`]
-  const fallback    = obj?.[`${field}_en`]
+  const rec = obj as Record<string, unknown>
+  const localeValue = rec?.[`${field}_${locale}`]
+  const fallback    = rec?.[`${field}_en`]
   return (localeValue as string) || (fallback as string) || ''
 }

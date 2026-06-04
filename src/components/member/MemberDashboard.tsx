@@ -4,7 +4,7 @@ import Link from 'next/link'
 import { useState } from 'react'
 import { useTranslation } from '@/lib/i18n/TranslationContext'
 import { formatDate }     from '@/lib/utils'
-import { Badge }          from '@/components/ui/badge'
+import { StatusBadge }    from '@/components/StatusBadge'
 import { Button }         from '@/components/ui/button'
 import { Input }          from '@/components/ui/input'
 import { createClient }   from '@/lib/supabase/client'
@@ -45,62 +45,61 @@ export function MemberDashboard({ profile, subscription, email }: Props) {
     <div className="mx-auto max-w-3xl px-4 py-16 md:px-8">
       {/* Greeting */}
       <div className={`mb-10 ${isRTL ? 'text-right' : ''}`}>
-        <h1 className="text-3xl font-extrabold text-white">
+        <h1 className="text-3xl font-extrabold text-text">
           {t('dashboard.hello')},{' '}
           <span className="text-gold">{profile?.full_name ?? email}</span>
         </h1>
-        <p className="mt-1 text-sm text-zinc-400">{email}</p>
+        <p className="mt-1 text-sm text-text-mid">{email}</p>
       </div>
 
       <div className="space-y-6">
         {/* Subscription card */}
         <div className="card p-6">
-          <h2 className={`mb-4 font-bold text-white ${isRTL ? 'text-right' : ''}`}>
+          <h2 className={`mb-4 font-bold text-text ${isRTL ? 'text-right' : ''}`}>
             {t('dashboard.membership')}
           </h2>
           <div className={`flex items-center gap-3 ${isRTL ? 'flex-row-reverse' : ''}`}>
-            <Badge variant={isSubscribed ? 'green' : 'zinc'}>
-              {isSubscribed ? t('dashboard.subscribed') : t('dashboard.notSubscribed')}
-            </Badge>
+            <StatusBadge
+              status={isSubscribed ? 'active' : 'closed'}
+              label={isSubscribed ? t('dashboard.subscribed') : t('dashboard.notSubscribed')}
+            />
             {isSubscribed && cycle && (
-              <Badge variant="gold">
-                {t(`dashboard.${cycle}`)}
-              </Badge>
+              <StatusBadge status="pending" label={t(`dashboard.${cycle}`)} />
             )}
           </div>
 
           {isSubscribed && expiresAt && (
-            <p className={`mt-3 text-sm text-zinc-400 ${isRTL ? 'text-right' : ''}`}>
+            <p className={`mt-3 text-sm text-text-mid ${isRTL ? 'text-right' : ''}`}>
               {t('dashboard.expiresOn')}:{' '}
-              <span className="text-white font-medium">
+              <span className="text-text font-medium">
                 {formatDate(expiresAt, locale)}
               </span>
             </p>
           )}
 
           {!isSubscribed && (
-            <p className={`mt-3 text-sm text-zinc-400 ${isRTL ? 'text-right' : ''}`}>
+            <p className={`mt-3 text-sm text-text-mid ${isRTL ? 'text-right' : ''}`}>
               {t('dashboard.subscribePrompt')}
             </p>
           )}
 
           {isSubscribed && (
             <div className="mt-4">
-              <Button asChild size="sm">
-                <Link href="/signals">{t('dashboard.accessSignals')}</Link>
-              </Button>
+              <Link href="/signals" className="btn-primary" style={{ display: 'inline-block' }}>
+                <span>{t('dashboard.accessSignals')}</span>
+              </Link>
             </div>
           )}
         </div>
 
         {/* Change password */}
         <div className="card p-6">
-          <h2 className={`mb-4 font-bold text-white ${isRTL ? 'text-right' : ''}`}>
+          <h2 className={`mb-4 font-bold text-text ${isRTL ? 'text-right' : ''}`}>
             {t('auth.changePassword')}
           </h2>
           <form onSubmit={handlePasswordChange} className="space-y-4">
             <div className={`space-y-1.5 ${isRTL ? 'text-right' : ''}`}>
-              <label className="block text-sm text-zinc-300">{t('auth.newPassword')}</label>
+              <label className="block text-sm text-text-mid">{t('auth.newPassword')}</label>
               <Input
                 type="password"
                 value={newPassword}
@@ -111,7 +110,7 @@ export function MemberDashboard({ profile, subscription, email }: Props) {
               />
             </div>
             <div className={`space-y-1.5 ${isRTL ? 'text-right' : ''}`}>
-              <label className="block text-sm text-zinc-300">{t('auth.confirmPassword')}</label>
+              <label className="block text-sm text-text-mid">{t('auth.confirmPassword')}</label>
               <Input
                 type="password"
                 value={confirmPw}
@@ -121,7 +120,7 @@ export function MemberDashboard({ profile, subscription, email }: Props) {
               />
             </div>
             {pwMsg && (
-              <p className={`text-sm ${pwMsg.includes('successfully') || pwMsg.includes('کامیابی') ? 'text-emerald-400' : 'text-red-400'}`}>
+              <p className={`text-sm ${pwMsg.includes('successfully') || pwMsg.includes('کامیابی') ? 'text-gain' : 'text-loss'}`}>
                 {pwMsg}
               </p>
             )}

@@ -10,13 +10,14 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
       type={type}
       ref={ref}
       className={cn(
-        'w-full rounded-lg border border-dark-200 bg-dark-50 px-3 py-2.5 text-sm text-white',
-        'placeholder:text-zinc-500',
-        'focus:outline-none focus:ring-2 focus:ring-gold/50 focus:border-gold',
+        'w-full border border-line bg-panel px-4 py-3 text-text',
+        'placeholder:text-text-faint',
+        'focus:outline-none focus:border-gold-border',
         'disabled:opacity-50 disabled:cursor-not-allowed',
         'transition-colors duration-150',
         className
       )}
+      style={{ fontFamily: 'var(--font-body)', fontSize: 'var(--fs-body)' }}
       {...props}
     />
   )

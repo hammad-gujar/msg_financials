@@ -1,46 +1,113 @@
 'use client'
 
-import Link from 'next/link'
+import Link  from 'next/link'
 import Image from 'next/image'
-import { Youtube, Facebook, Instagram, Twitter } from 'lucide-react'
 import { useTranslation } from '@/lib/i18n/TranslationContext'
+import { Icon }           from '@/components/Icon'
 
-export function Footer() {
+const SOCIAL_LINKS = [
+  { name: 'youtube',   icon: 'youtube',   href: '#' },
+  { name: 'facebook',  icon: 'facebook',  href: '#' },
+  { name: 'instagram', icon: 'instagram', href: '#' },
+  { name: 'twitter',   icon: 'twitter',   href: '#' },
+]
+
+export function Footer(): React.JSX.Element {
   const { t } = useTranslation()
 
   return (
-    <footer className="border-t border-dark-200 bg-dark-50">
-      <div className="mx-auto max-w-7xl px-4 py-12 md:px-8">
-        <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4">
+    <footer
+      style={{
+        background:  'var(--color-void)',
+        borderTop:   '1px solid var(--color-line-hi)',
+      }}
+    >
+      <div className="mx-auto max-w-7xl px-4 py-16 md:px-8">
+        <div className="grid grid-cols-1 gap-12 sm:grid-cols-2 lg:grid-cols-4">
 
-          {/* Brand */}
-          <div className="space-y-3">
-            <Link href="/" className="flex items-center gap-2">
-              <Image src="/logo.svg" alt="MSG Financials" width={36} height={36} />
-              <span className="font-bold text-white text-sm">MSG Financials</span>
+          {/* Brand column */}
+          <div className="space-y-4">
+            <Link href="/" aria-label="MSG Financials">
+              <Image
+                src="/logo.png"
+                alt="MSG Financials — Trading Signals &amp; Financial Education"
+                width={120}
+                height={32}
+                style={{ height: 'auto' }}
+              />
             </Link>
-            <p className="text-xs text-zinc-400">{t('footer.tagline')}</p>
-            <div className="flex items-center gap-3 pt-1">
-              <a href="#" aria-label="YouTube"   className="text-zinc-400 hover:text-gold transition-colors"><Youtube size={18} /></a>
-              <a href="#" aria-label="Facebook"  className="text-zinc-400 hover:text-gold transition-colors"><Facebook size={18} /></a>
-              <a href="#" aria-label="Instagram" className="text-zinc-400 hover:text-gold transition-colors"><Instagram size={18} /></a>
-              <a href="#" aria-label="Twitter"   className="text-zinc-400 hover:text-gold transition-colors"><Twitter size={18} /></a>
+            <p
+              style={{
+                fontSize:   'var(--fs-body-sm)',
+                color:      'var(--color-text-faint)',
+                lineHeight: 1.7,
+                maxWidth:   '220px',
+              }}
+            >
+              {t('footer.tagline')}
+            </p>
+
+            {/* Social — typeset initials in bordered squares */}
+            <div style={{ display: 'flex', gap: '8px', paddingTop: '8px' }}>
+              {SOCIAL_LINKS.map(s => (
+                <a
+                  key={s.name}
+                  href={s.href}
+                  aria-label={s.name}
+                  style={{
+                    width:          '36px',
+                    height:         '36px',
+                    display:        'flex',
+                    alignItems:     'center',
+                    justifyContent: 'center',
+                    border:         '1px solid var(--color-line-hi)',
+                    color:          'var(--color-text-faint)',
+                    transition:     'color 200ms ease, border-color 200ms ease',
+                  }}
+                  onMouseEnter={e => {
+                    const el = e.currentTarget as HTMLElement
+                    el.style.color = 'var(--color-gold)'
+                    el.style.borderColor = 'var(--color-gold-border)'
+                  }}
+                  onMouseLeave={e => {
+                    const el = e.currentTarget as HTMLElement
+                    el.style.color = 'var(--color-text-faint)'
+                    el.style.borderColor = 'var(--color-line-hi)'
+                  }}
+                >
+                  <Icon name={s.icon} size={16} hoverable />
+                </a>
+              ))}
             </div>
           </div>
 
           {/* Quick Links */}
           <div>
-            <h3 className="mb-4 text-sm font-semibold text-white">{t('footer.quickLinks')}</h3>
-            <ul className="space-y-2 text-sm text-zinc-400">
+            <p
+              className="label"
+              style={{ color: 'var(--color-text-mid)', marginBottom: '16px' }}
+            >
+              {t('footer.quickLinks')}
+            </p>
+            <ul style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
               {[
-                [t('nav.home'),    '/'],
-                [t('nav.blog'),    '/blog'],
-                [t('nav.courses'), '/courses'],
-                [t('nav.signals'), '/signals'],
-                [t('nav.login'),   '/login'],
+                [t('nav.home'),      '/'],
+                [t('nav.blog'),      '/blog'],
+                [t('nav.courses'),   '/courses'],
+                [t('nav.signals'),   '/signals'],
+                [t('nav.subscribe'), '/subscribe'],
               ].map(([label, href]) => (
                 <li key={href}>
-                  <Link href={href} className="hover:text-gold transition-colors">
+                  <Link
+                    href={href}
+                    style={{
+                      fontSize:   'var(--fs-body-sm)',
+                      color:      'var(--color-text-faint)',
+                      transition: 'color 150ms ease',
+                    }}
+                    onMouseEnter={e => { (e.currentTarget as HTMLElement).style.color = 'var(--color-gold)' }}
+                    onMouseLeave={e => { (e.currentTarget as HTMLElement).style.color = 'var(--color-text-faint)' }}
+                  >
                     {label}
                   </Link>
                 </li>
@@ -50,25 +117,76 @@ export function Footer() {
 
           {/* Contact */}
           <div>
-            <h3 className="mb-4 text-sm font-semibold text-white">{t('footer.contactInfo')}</h3>
-            <ul className="space-y-2 text-sm text-zinc-400">
-              <li>📞 +92-XXX-XXXXXXX</li>
-              <li>✉️ info@msgfinancials.com</li>
-              <li>📍 {t('footer.address')}</li>
+            <p
+              className="label"
+              style={{ color: 'var(--color-text-mid)', marginBottom: '16px' }}
+            >
+              {t('footer.contactInfo')}
+            </p>
+            <ul style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+              {[
+                { icon: 'phone',   text: '+92-XXX-XXXXXXX' },
+                { icon: 'mail',    text: 'info@msgfinancials.com' },
+                { icon: 'map-pin', text: t('footer.address') },
+              ].map(item => (
+                <li
+                  key={item.icon}
+                  style={{
+                    display:    'flex',
+                    alignItems: 'flex-start',
+                    gap:        '10px',
+                    color:      'var(--color-text-faint)',
+                    fontSize:   'var(--fs-body-sm)',
+                  }}
+                >
+                  <Icon name={item.icon} size={14} className="" />
+                  <span style={{ fontFamily: 'var(--font-mono)', fontSize: 'var(--fs-mono-sm)' }}>
+                    {item.text}
+                  </span>
+                </li>
+              ))}
             </ul>
           </div>
 
           {/* Risk Warning */}
           <div>
-            <h3 className="mb-4 text-sm font-semibold text-amber-400">{t('footer.riskWarning')}</h3>
-            <p className="text-xs leading-relaxed text-zinc-500">
+            <p
+              className="label"
+              style={{ color: 'var(--color-gold)', marginBottom: '16px' }}
+            >
+              {t('footer.riskWarning')}
+            </p>
+            <p
+              style={{
+                fontFamily: 'var(--font-mono)',
+                fontSize:   'var(--fs-mono-sm)',
+                color:      'var(--color-text-faint)',
+                lineHeight: 1.8,
+              }}
+            >
               {t('footer.riskText')}
             </p>
           </div>
+
         </div>
 
-        <div className="mt-10 border-t border-dark-200 pt-6 text-center text-xs text-zinc-600">
-          {t('footer.copyright')}
+        {/* Bottom bar */}
+        <div
+          style={{
+            marginTop:      '48px',
+            paddingTop:     '24px',
+            borderTop:      '1px solid var(--color-line)',
+            display:        'flex',
+            alignItems:     'center',
+            justifyContent: 'center',
+          }}
+        >
+          <p
+            className="label"
+            style={{ color: 'var(--color-text-faint)' }}
+          >
+            {t('footer.copyright')}
+          </p>
         </div>
       </div>
     </footer>

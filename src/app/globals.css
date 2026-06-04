@@ -1,10 +1,67 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Noto+Nastaliq+Urdu:wght@400;600;700&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
+/* ─────────────────────────────────────────────────────────
+   DESIGN TOKENS — single source of truth for all color,
+   typography, and animation values. No raw hex anywhere
+   in component files — use these CSS custom properties or
+   the Tailwind token aliases defined in tailwind.config.ts
+───────────────────────────────────────────────────────── */
 @layer base {
+  :root {
+    /* ── Brand source colors ──────────────────────────── */
+    --color-navy:        #102b44;
+    --color-gold:        #ba8f34;
+    --color-gold-hi:     #d4a84a;
+    --color-gold-dim:    rgba(186, 143, 52, 0.12);
+    --color-gold-border: rgba(186, 143, 52, 0.25);
+
+    /* ── Dark backgrounds ─────────────────────────────── */
+    --color-void:        #081725;
+    --color-base:        #0b1e30;
+    --color-surface:     #0e253b;
+    --color-panel:       #0f2840;
+
+    /* ── Text ─────────────────────────────────────────── */
+    --color-text:        #e8edf5;
+    --color-text-mid:    #7a8ba0;
+    --color-text-faint:  #3d5166;
+
+    /* ── Borders ──────────────────────────────────────── */
+    --color-line:        rgba(255, 255, 255, 0.07);
+    --color-line-hi:     rgba(255, 255, 255, 0.14);
+
+    /* ── Trading data ─────────────────────────────────── */
+    --color-gain:        #22c896;
+    --color-loss:        #e05c5c;
+    --color-neutral:     #7a8ba0;
+
+    /* ── Light sections ───────────────────────────────── */
+    --color-light-bg:    #f4f1eb;
+    --color-light-text:  #102b44;
+    --color-light-mid:   #4a6278;
+
+    /* ── Typography ───────────────────────────────────── */
+    --font-display: 'Barlow Condensed', sans-serif;
+    --font-body:    'DM Sans', sans-serif;
+    --font-mono:    'JetBrains Mono', monospace;
+
+    /* ── Type scale ───────────────────────────────────── */
+    --fs-hero:    clamp(72px, 11vw, 160px);
+    --fs-display: clamp(44px, 6vw,  96px);
+    --fs-h1:      clamp(32px, 4vw,  60px);
+    --fs-h2:      clamp(22px, 3vw,  40px);
+    --fs-h3:      clamp(17px, 2vw,  26px);
+    --fs-label:   11px;
+    --fs-body-lg: 18px;
+    --fs-body:    15px;
+    --fs-body-sm: 13px;
+    --fs-mono:    14px;
+    --fs-mono-sm: 12px;
+    --fs-data:    clamp(28px, 4vw,  56px);
+  }
+
   * {
     box-sizing: border-box;
   }
@@ -14,55 +71,372 @@
   }
 
   body {
-    @apply bg-dark text-white antialiased;
-    font-family: 'Inter', sans-serif;
+    background-color: var(--color-base);
+    color: var(--color-text);
+    font-family: var(--font-body);
+    font-size: var(--fs-body);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;   /* prevent horizontal scroll from any absolute overflow */
   }
 
-  [lang='ur'] body,
+  /* Urdu / RTL body font */
   body.font-urdu {
     font-family: 'Noto Nastaliq Urdu', serif;
     line-height: 2;
   }
 
-  /* Gold gradient text utility */
-  .text-gold-gradient {
-    @apply bg-clip-text text-transparent;
-    background-image: linear-gradient(135deg, #F5A524 0%, #FBBF24 100%);
+  ::selection {
+    background: var(--color-gold);
+    color: var(--color-void);
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 4px; height: 4px; }
+  ::-webkit-scrollbar-track { background: var(--color-surface); }
+  ::-webkit-scrollbar-thumb { background: var(--color-gold-border); }
+  ::-webkit-scrollbar-thumb:hover { background: var(--color-gold); }
+
+  /* Label eyebrow typography */
+  .label {
+    font-family: var(--font-display);
+    font-size: var(--fs-label);
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-text-faint);
+  }
+
+  /* Display headline */
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    line-height: 1.05;
+    color: var(--color-text);
+  }
+
+  /* Mono data values */
+  .mono {
+    font-family: var(--font-mono);
+    font-size: var(--fs-mono);
+  }
+
+  /* Hoverable icon — glow + scale */
+  .icon-h {
+    display:    inline-block;
+    cursor:     pointer;
+    transition:
+      transform 200ms cubic-bezier(0.34, 1.56, 0.64, 1),
+      filter    200ms ease,
+      color     160ms ease;
+  }
+  .icon-h:hover {
+    transform: scale(1.25);
+    filter:    drop-shadow(0 0 10px rgba(186, 143, 52, 0.70))
+               drop-shadow(0 0 4px rgba(186, 143, 52, 0.40));
+    color:     var(--color-gold);
+  }
+  .icon-h:active {
+    transform: scale(1.10);
   }
 }
 
+/* ─────────────────────────────────────────────────────────
+   BUTTON SYSTEM
+───────────────────────────────────────────────────────── */
 @layer components {
-  /* Card base */
-  .card {
-    @apply bg-dark-50 border border-dark-200 rounded-xl;
-  }
 
-  /* Ticker animation — two copies for seamless loop */
+  .btn-primary {
+    display: inline-block;
+    position: relative;
+    overflow: hidden;
+    background: var(--color-gold);
+    color: var(--color-void);
+    font-family: var(--font-display);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 14px 32px;
+    border: 2px solid var(--color-gold);
+    cursor: pointer;
+    transition: color 350ms cubic-bezier(0.77, 0, 0.175, 1);
+    text-decoration: none;
+  }
+  .btn-primary::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--color-navy);
+    transform: translateX(-101%);
+    transition: transform 350ms cubic-bezier(0.77, 0, 0.175, 1);
+  }
+  .btn-primary:hover { color: var(--color-gold); }
+  .btn-primary:hover::before { transform: translateX(0); }
+  .btn-primary span { position: relative; z-index: 1; }
+
+  .btn-outline {
+    display: inline-block;
+    position: relative;
+    overflow: hidden;
+    background: transparent;
+    color: var(--color-gold);
+    font-family: var(--font-display);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 14px 32px;
+    border: 2px solid var(--color-gold);
+    cursor: pointer;
+    transition: color 350ms cubic-bezier(0.77, 0, 0.175, 1);
+    text-decoration: none;
+  }
+  .btn-outline::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--color-gold);
+    transform: translateX(-101%);
+    transition: transform 350ms cubic-bezier(0.77, 0, 0.175, 1);
+  }
+  .btn-outline:hover { color: var(--color-void); }
+  .btn-outline:hover::before { transform: translateX(0); }
+  .btn-outline span { position: relative; z-index: 1; }
+
+  .btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: transparent;
+    border: none;
+    color: var(--color-text-mid);
+    font-family: var(--font-display);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: color 250ms ease;
+    text-decoration: none;
+    padding: 8px 0;
+  }
+  .btn-ghost:hover { color: var(--color-gold); }
+
+  /* ── Ticker marquee ────────────────────────────────── */
   .ticker-track {
     display: flex;
     width: max-content;
-    animation: ticker 35s linear infinite;
+    animation: ticker 40s linear infinite;
   }
-
   .ticker-track:hover {
     animation-play-state: paused;
   }
 
-  /* Scrollbar styling */
-  ::-webkit-scrollbar {
-    width: 6px;
-    height: 6px;
+  /* ── Gold shimmer skeleton ─────────────────────────── */
+  .shimmer {
+    position: relative;
+    overflow: hidden;
+    background: var(--color-surface);
+  }
+  .shimmer::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    left: -100%;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(186, 143, 52, 0.08),
+      transparent
+    );
+    animation: shimmer 1.8s infinite;
   }
 
-  ::-webkit-scrollbar-track {
-    @apply bg-dark-50;
+  /* ── Card base ─────────────────────────────────────── */
+  .card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-line);
   }
 
-  ::-webkit-scrollbar-thumb {
-    @apply bg-dark-300 rounded-full;
+  /* ── Data panel (chart/iframe wrapper) ─────────────── */
+  .data-panel {
+    background: var(--color-surface);
+    border: 1px solid var(--color-line);
+    border-top: 2px solid var(--color-gold);
   }
 
-  ::-webkit-scrollbar-thumb:hover {
-    @apply bg-gold-600;
+  /* ── Section divider ───────────────────────────────── */
+  .divider {
+    height: 1px;
+    background: var(--color-line);
+  }
+
+  /* ── Gold left-border accent ───────────────────────── */
+  .border-accent {
+    border-left: 2px solid var(--color-gold);
+  }
+
+  /* ── Admin form input ──────────────────────────────── */
+  .admin-input {
+    width:       100%;
+    background:  var(--color-panel);
+    border:      1px solid var(--color-line);
+    padding:     12px 16px;
+    font-family: var(--font-body);
+    font-size:   var(--fs-body);
+    color:       var(--color-text);
+    outline:     none;
+    transition:  border-color 150ms ease;
+  }
+  .admin-input::placeholder {
+    color: var(--color-text-faint);
+  }
+  .admin-input:focus {
+    border-color: var(--color-gold-border);
+  }
+  .admin-input:disabled {
+    opacity: 0.5;
+    cursor:  not-allowed;
+  }
+
+  /* Admin textarea */
+  .admin-textarea {
+    width:       100%;
+    background:  var(--color-panel);
+    border:      1px solid var(--color-line);
+    padding:     12px 16px;
+    font-family: var(--font-body);
+    font-size:   var(--fs-body);
+    color:       var(--color-text);
+    outline:     none;
+    resize:      vertical;
+    min-height:  100px;
+    transition:  border-color 150ms ease;
+  }
+  .admin-textarea::placeholder {
+    color: var(--color-text-faint);
+  }
+  .admin-textarea:focus {
+    border-color: var(--color-gold-border);
+  }
+
+  /* Admin select */
+  .admin-select {
+    width:        100%;
+    background:   var(--color-panel);
+    border:       1px solid var(--color-line);
+    padding:      12px 16px;
+    font-family:  var(--font-body);
+    font-size:    var(--fs-body);
+    color:        var(--color-text);
+    outline:      none;
+    appearance:   none;
+    cursor:       pointer;
+    transition:   border-color 150ms ease;
+  }
+  .admin-select:focus {
+    border-color: var(--color-gold-border);
+  }
+
+  /* Focus ring for keyboard nav */
+  :focus-visible {
+    outline:        2px solid var(--color-gold);
+    outline-offset: 2px;
+  }
+}
+
+/* ─────────────────────────────────────────────────────────
+   KEYFRAMES
+───────────────────────────────────────────────────────── */
+@keyframes ticker {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes shimmer {
+  0%   { left: -100%; }
+  100% { left: 100%; }
+}
+
+@keyframes gold-border-flash {
+  0%, 100% { border-color: var(--color-line); }
+  50%       { border-color: var(--color-gold); }
+}
+
+@keyframes status-flash {
+  0%, 100% { border-color: transparent; }
+  40%       { border-color: var(--color-gold); }
+}
+
+/* ─────────────────────────────────────────────────────────
+   CURSOR — proper pointer for interactives, default elsewhere
+───────────────────────────────────────────────────────── */
+a, button, [role="button"],
+.btn-primary, .btn-outline, .btn-ghost,
+label[for], select, input[type="checkbox"],
+input[type="radio"], input[type="submit"],
+input[type="button"] {
+  cursor: pointer;
+}
+
+/* Disabled states never show pointer */
+:disabled, [aria-disabled="true"] {
+  cursor: not-allowed;
+}
+
+/* ─────────────────────────────────────────────────────────
+   NAVBAR LINKS
+───────────────────────────────────────────────────────── */
+.nav-link {
+  font-family:     var(--font-display);
+  font-size:       12px;
+  font-weight:     500;
+  letter-spacing:  0.12em;
+  text-transform:  uppercase;
+  color:           var(--color-text-mid);
+  text-decoration: none;
+  position:        relative;
+  padding-bottom:  4px;
+  transition:      color 200ms ease;
+}
+.nav-link::after {
+  content:          '';
+  position:         absolute;
+  bottom:           0;
+  left:             0;
+  right:            0;
+  height:           1.5px;
+  background:       var(--color-gold);
+  transform:        scaleX(0);
+  transform-origin: left center;
+  transition:       transform 250ms ease;
+}
+.nav-link:hover,
+.nav-link--active {
+  color: var(--color-gold);
+}
+.nav-link:hover::after,
+.nav-link--active::after {
+  transform: scaleX(1);
+}
+.nav-link--gold {
+  color: var(--color-gold);
+}
+
+/* ─────────────────────────────────────────────────────────
+   SERVICES SECTION — mobile collapse
+───────────────────────────────────────────────────────── */
+.services-row:hover .service-img-inner {
+  opacity: 0.85;
+}
+@media (max-width: 767px) {
+  .service-img { display: none !important; }
+  .service-cta  { display: none !important; }
+  .services-row {
+    grid-template-columns: 44px 1fr !important;
+    gap: 16px !important;
+    padding: 20px 0 !important;
   }
 }

@@ -1,34 +1,63 @@
 'use client'
 
 import { useState, useEffect, useCallback } from 'react'
-import { createClient }  from '@/lib/supabase/client'
-import { Button }        from '@/components/ui/button'
-import { Input }         from '@/components/ui/input'
-import { Badge }         from '@/components/ui/badge'
-import type { Profile }  from '@/lib/supabase/types'
+import { type ColumnDef }                   from '@tanstack/react-table'
+import { createClient }                     from '@/lib/supabase/client'
+import { AdminHeader }                      from '@/components/admin/AdminHeader'
+import { AdminFormField }                   from '@/components/admin/AdminFormField'
+import { DataTable }                        from '@/components/admin/DataTable'
+import { StatusBadge }                      from '@/components/StatusBadge'
+import { Icon }                             from '@/components/Icon'
+import { Input }                            from '@/components/ui/input'
+import type { Profile }                     from '@/lib/supabase/types'
 
-export default function AdminUsersPage() {
+function RoleBadge({ role }: { role: string }): React.JSX.Element {
+  const styles: Record<string, React.CSSProperties> = {
+    admin:       { background: 'var(--color-navy)', color: 'var(--color-text)', border: '1px solid var(--color-line-hi)' },
+    super_admin: { background: 'var(--color-gold)', color: 'var(--color-void)', border: '1px solid var(--color-gold)' },
+    member:      { background: 'var(--color-gold-dim)', color: 'var(--color-gold)', border: '1px solid var(--color-gold-border)' },
+  }
+  return (
+    <span style={{
+      display: 'inline-block', padding: '2px 8px',
+      fontFamily: 'var(--font-display)', fontSize: 'var(--fs-label)', letterSpacing: '0.1em', textTransform: 'uppercase',
+      ...(styles[role] ?? styles.member),
+    }}>
+      {role.replace('_', ' ')}
+    </span>
+  )
+}
+
+function Initials({ name }: { name: string }): React.JSX.Element {
+  const initials = name.split(' ').slice(0, 2).map(n => n[0]?.toUpperCase() ?? '').join('')
+  return (
+    <div style={{ width: '28px', height: '28px', background: 'var(--color-navy)', border: '1px solid var(--color-gold-border)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+      <span style={{ fontFamily: 'var(--font-display)', fontSize: '10px', fontWeight: 600, color: 'var(--color-gold)', letterSpacing: '0.04em' }}>{initials}</span>
+    </div>
+  )
+}
+
+export default function AdminUsersPage(): React.JSX.Element {
   const supabase = createClient()
   const [users,   setUsers]   = useState<Profile[]>([])
   const [panel,   setPanel]   = useState(false)
   const [saving,  setSaving]  = useState(false)
+  const [loading, setLoading] = useState(true)
   const [form,    setForm]    = useState({ full_name: '', email: '', password: '' })
   const [error,   setError]   = useState('')
 
   const load = useCallback(async () => {
-    const { data } = await supabase
-      .from('profiles')
-      .select('*')
-      .order('created_at', { ascending: false })
+    setLoading(true)
+    const { data } = await supabase.from('profiles').select('*').order('created_at', { ascending: false })
     setUsers((data ?? []) as Profile[])
+    setLoading(false)
   }, [supabase])
 
   useEffect(() => { load() }, [load])
 
   async function handleCreate(e: React.FormEvent) {
     e.preventDefault()
-    setSaving(true)
-    setError('')
+    setSaving(true); setError('')
     const res = await fetch('/api/admin/users', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -38,133 +67,109 @@ export default function AdminUsersPage() {
     if (json.error) {
       setError(json.error.message ?? 'Error creating user')
     } else {
-      setPanel(false)
-      setForm({ full_name: '', email: '', password: '' })
-      load()
+      setPanel(false); setForm({ full_name: '', email: '', password: '' }); load()
     }
     setSaving(false)
   }
 
   async function toggleActive(user: Profile) {
-    await supabase
-      .from('profiles')
-      .update({ is_active: !user.is_active })
-      .eq('id', user.id)
-    load()
+    await supabase.from('profiles').update({ is_active: !user.is_active }).eq('id', user.id); load()
   }
 
+  const columns: ColumnDef<Profile>[] = [
+    {
+      accessorKey: 'full_name', header: 'Name',
+      cell: ({ row }) => (
+        <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+          <Initials name={row.original.full_name ?? '?'} />
+          <span style={{ fontWeight: 500, color: 'var(--color-text)' }}>{row.original.full_name ?? '—'}</span>
+        </div>
+      ),
+    },
+    {
+      accessorKey: 'id', header: 'User ID',
+      cell: ({ row }) => (
+        <span style={{ fontFamily: 'var(--font-mono)', fontSize: 'var(--fs-mono-sm)', color: 'var(--color-text-faint)' }}>
+          {row.original.id.slice(0, 8)}…
+        </span>
+      ),
+    },
+    {
+      accessorKey: 'role', header: 'Role',
+      cell: ({ row }) => <RoleBadge role={row.original.role ?? 'member'} />,
+    },
+    {
+      accessorKey: 'is_active', header: 'Status',
+      cell: ({ row }) => <StatusBadge status={row.original.is_active ? 'active' : 'cancelled'} label={row.original.is_active ? 'Active' : 'Revoked'} />,
+    },
+    {
+      accessorKey: 'created_at', header: 'Joined',
+      cell: ({ row }) => (
+        <span style={{ fontFamily: 'var(--font-mono)', fontSize: 'var(--fs-mono-sm)', color: 'var(--color-text-faint)' }}>
+          {new Date(row.original.created_at).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' })}
+        </span>
+      ),
+    },
+    {
+      id: 'actions', header: '',
+      cell: ({ row }) => (
+        <button
+          onClick={() => toggleActive(row.original)}
+          style={{
+            fontFamily: 'var(--font-display)', fontSize: 'var(--fs-label)', letterSpacing: '0.08em', textTransform: 'uppercase',
+            background: 'none', border: '1px solid var(--color-line)', cursor: 'pointer', padding: '4px 10px',
+            color: row.original.is_active ? 'var(--color-loss)' : 'var(--color-gain)',
+            transition: 'border-color 150ms ease, color 150ms ease',
+          }}
+        >
+          {row.original.is_active ? 'Revoke' : 'Restore'}
+        </button>
+      ),
+    },
+  ]
+
   return (
-    <div className="space-y-6">
-      <div className="flex items-center justify-between">
-        <h1 className="text-2xl font-extrabold text-white">Users</h1>
-        <Button size="sm" onClick={() => setPanel(true)}>+ New User</Button>
-      </div>
+    <div>
+      <AdminHeader title="Users" eyebrow="Members" action={
+        <button onClick={() => setPanel(true)} className="btn-primary" style={{ padding: '10px 24px' }}>
+          <span>+ New User</span>
+        </button>
+      } />
+      <DataTable data={users} columns={columns} isLoading={loading} emptyMessage="No users yet." />
 
-      <div className="card overflow-x-auto">
-        <table className="w-full text-sm min-w-[580px]">
-          <thead className="border-b border-dark-200 bg-dark-100">
-            <tr>
-              {['Name', 'Email', 'Role', 'Status', 'Joined', 'Actions'].map(h => (
-                <th key={h} className="px-4 py-3 text-left text-xs font-semibold text-zinc-400">{h}</th>
-              ))}
-            </tr>
-          </thead>
-          <tbody className="divide-y divide-dark-200">
-            {users.map(user => (
-              <tr key={user.id} className="hover:bg-dark-100">
-                <td className="px-4 py-3 font-medium text-white">{user.full_name ?? '—'}</td>
-                <td className="px-4 py-3 text-zinc-400 text-xs">{user.id.slice(0, 8)}…</td>
-                <td className="px-4 py-3">
-                  <Badge variant={user.role === 'admin' ? 'gold' : 'zinc'}>{user.role}</Badge>
-                </td>
-                <td className="px-4 py-3">
-                  <Badge variant={user.is_active ? 'green' : 'red'}>
-                    {user.is_active ? 'Active' : 'Revoked'}
-                  </Badge>
-                </td>
-                <td className="px-4 py-3 text-zinc-500 text-xs">
-                  {new Date(user.created_at).toLocaleDateString()}
-                </td>
-                <td className="px-4 py-3">
-                  <Button
-                    variant={user.is_active ? 'danger-outline' : 'outline'}
-                    size="sm"
-                    onClick={() => toggleActive(user)}
-                  >
-                    {user.is_active ? 'Revoke' : 'Restore'}
-                  </Button>
-                </td>
-              </tr>
-            ))}
-            {users.length === 0 && (
-              <tr>
-                <td colSpan={6} className="py-8 text-center text-zinc-500">No users yet.</td>
-              </tr>
-            )}
-          </tbody>
-        </table>
-      </div>
-
-      {/* New user panel */}
       {panel && (
-        <div className="fixed inset-0 z-50 flex justify-end bg-black/60">
-          <div className="flex h-full w-full max-w-md flex-col bg-dark-50 border-l border-dark-200">
-            <div className="flex items-center justify-between border-b border-dark-200 px-6 py-4">
-              <h2 className="font-bold text-white">Create User</h2>
-              <Button variant="ghost" size="icon" onClick={() => setPanel(false)}>✕</Button>
+        <div style={{ position: 'fixed', inset: 0, zIndex: 50, display: 'flex', justifyContent: 'flex-end', background: 'rgba(8,23,37,0.75)' }}
+          onClick={e => { if (e.target === e.currentTarget) setPanel(false) }}>
+          <div style={{ display: 'flex', height: '100%', width: '100%', maxWidth: '440px', flexDirection: 'column', background: 'var(--color-surface)', borderLeft: '1px solid var(--color-line)' }}>
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', borderBottom: '1px solid var(--color-line)', padding: '20px 24px', flexShrink: 0 }}>
+              <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 'var(--fs-h3)', fontWeight: 700, color: 'var(--color-text)', margin: 0 }}>Create User</h2>
+              <button onClick={() => setPanel(false)} aria-label="Close" style={{ display: 'flex', background: 'none', border: 'none', cursor: 'pointer', color: 'var(--color-text-faint)', padding: '4px' }}>
+                <Icon name="x-mark" size={20} />
+              </button>
             </div>
-
-            <form onSubmit={handleCreate} className="flex-1 space-y-5 px-6 py-6">
-              <div>
-                <label className="block mb-1.5 text-xs text-zinc-400">Full Name</label>
-                <Input
-                  value={form.full_name}
-                  onChange={e => setForm(f => ({ ...f, full_name: e.target.value }))}
-                  required
-                  placeholder="Muhammad Ali"
-                />
-              </div>
-              <div>
-                <label className="block mb-1.5 text-xs text-zinc-400">Email</label>
-                <Input
-                  type="email"
-                  value={form.email}
-                  onChange={e => setForm(f => ({ ...f, email: e.target.value }))}
-                  required
-                  placeholder="user@example.com"
-                  dir="ltr"
-                />
-              </div>
-              <div>
-                <label className="block mb-1.5 text-xs text-zinc-400">Password</label>
-                <Input
-                  type="password"
-                  value={form.password}
-                  onChange={e => setForm(f => ({ ...f, password: e.target.value }))}
-                  required
-                  minLength={8}
-                  placeholder="Min. 8 characters"
-                  dir="ltr"
-                />
-              </div>
-
+            <form onSubmit={handleCreate} style={{ flex: 1, padding: '24px', display: 'flex', flexDirection: 'column', gap: '20px' }}>
+              <AdminFormField label="Full Name" required>
+                <Input value={form.full_name} onChange={e => setForm(f => ({ ...f, full_name: e.target.value }))} required placeholder="Muhammad Ali" />
+              </AdminFormField>
+              <AdminFormField label="Email" required>
+                <Input type="email" value={form.email} onChange={e => setForm(f => ({ ...f, email: e.target.value }))} required placeholder="user@example.com" dir="ltr" />
+              </AdminFormField>
+              <AdminFormField label="Password" required>
+                <Input type="password" value={form.password} onChange={e => setForm(f => ({ ...f, password: e.target.value }))} required minLength={8} placeholder="Min. 8 characters" dir="ltr" />
+              </AdminFormField>
               {error && (
-                <p className="rounded-lg bg-red-500/10 border border-red-500/30 px-3 py-2 text-sm text-red-400">
+                <p style={{ fontFamily: 'var(--font-body)', fontSize: 'var(--fs-body-sm)', color: 'var(--color-loss)', background: 'rgba(224,92,92,0.08)', border: '1px solid rgba(224,92,92,0.2)', padding: '10px 14px' }}>
                   {error}
                 </p>
               )}
-
-              <p className="text-xs text-zinc-500">
+              <p style={{ fontFamily: 'var(--font-body)', fontSize: '12px', color: 'var(--color-text-faint)' }}>
                 The user will be able to log in immediately and change their own password.
               </p>
-
-              <div className="flex gap-3 pt-2">
-                <Button type="submit" disabled={saving}>
-                  {saving ? 'Creating…' : 'Create User'}
-                </Button>
-                <Button type="button" variant="ghost" onClick={() => setPanel(false)}>
-                  Cancel
-                </Button>
+              <div style={{ display: 'flex', gap: '12px', marginTop: 'auto' }}>
+                <button type="submit" disabled={saving} className="btn-primary" style={{ padding: '10px 28px', opacity: saving ? 0.7 : 1 }}>
+                  <span>{saving ? 'Creating…' : 'Create User'}</span>
+                </button>
+                <button type="button" onClick={() => setPanel(false)} className="btn-ghost">Cancel</button>
               </div>
             </form>
           </div>

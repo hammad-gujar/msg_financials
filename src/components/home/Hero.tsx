@@ -1,128 +1,309 @@
 'use client'
 
-import Link from 'next/link'
-import Image from 'next/image'
+import Link    from 'next/link'
+import Image   from 'next/image'
+import dynamic from 'next/dynamic'
+import { motion } from 'framer-motion'
 import { useTranslation } from '@/lib/i18n/TranslationContext'
-import { Button } from '@/components/ui/button'
+import { StatsCounter }   from '@/components/StatsCounter'
+import { WORD_REVEAL_CONTAINER, WORD_REVEAL_ITEM, FADE_UP } from '@/constants/animation'
+
+const MarketBars = dynamic(
+  () => import('@/components/d3/MarketBars').then(m => m.MarketBars),
+  { ssr: false, loading: () => null },
+)
+
+const HeroRings = dynamic(
+  () => import('@/components/HeroRings').then(m => m.HeroRings),
+  { ssr: false, loading: () => null },
+)
+
+const AreaChart = dynamic(
+  () => import('@/components/charts/AreaChart').then(m => m.AreaChart),
+  { ssr: false, loading: () => null },
+)
 
 interface HeroProps {
   mentorImageUrl?: string | null
 }
 
-export function Hero({ mentorImageUrl }: HeroProps) {
+const HERO_CHART_DATA = [
+  { time: '2024-07-01', value: 2315 }, { time: '2024-07-08', value: 2338 },
+  { time: '2024-07-15', value: 2295 }, { time: '2024-07-22', value: 2372 },
+  { time: '2024-08-01', value: 2410 }, { time: '2024-08-08', value: 2388 },
+  { time: '2024-08-15', value: 2445 }, { time: '2024-08-22', value: 2502 },
+  { time: '2024-09-01', value: 2478 }, { time: '2024-09-08', value: 2531 },
+  { time: '2024-09-15', value: 2561 }, { time: '2024-09-22', value: 2608 },
+  { time: '2024-10-01', value: 2575 }, { time: '2024-10-08', value: 2642 },
+  { time: '2024-10-15', value: 2718 }, { time: '2024-10-22', value: 2680 },
+  { time: '2024-11-01', value: 2731 }, { time: '2024-11-08', value: 2695 },
+  { time: '2024-11-15', value: 2762 }, { time: '2024-11-22', value: 2720 },
+  { time: '2024-12-01', value: 2648 }, { time: '2024-12-08', value: 2685 },
+  { time: '2024-12-15', value: 2622 }, { time: '2024-12-22', value: 2715 },
+  { time: '2025-01-01', value: 2780 }, { time: '2025-01-08', value: 2712 },
+  { time: '2025-01-15', value: 2654 }, { time: '2025-01-22', value: 2720 },
+  { time: '2025-02-01', value: 2855 }, { time: '2025-02-08', value: 2941 },
+]
+
+const HERO_STATS = [
+  { value: 500,  suffix: '+',  label: 'Students Trained' },
+  { value: 5,    suffix: 'yr', label: 'Market Experience' },
+  { value: 95,   suffix: '%',  label: 'Signal Accuracy'  },
+  { value: 1200, suffix: '+',  label: 'Signals Delivered' },
+]
+
+export function Hero({ mentorImageUrl }: HeroProps): React.JSX.Element {
   const { t, isRTL } = useTranslation()
 
+  const words = t('hero.headline').split(' ')
+
   return (
-    <section className="relative min-h-[85vh] overflow-hidden bg-dark flex items-center">
-      {/* Background grid pattern */}
+    <section
+      className="relative min-h-screen overflow-hidden"
+      style={{ background: 'var(--color-void)' }}
+    >
+      {/* Streaming market bars — lower 55%, z:0 behind content */}
+      <MarketBars />
+
+      {/* SVG concentric rings */}
+      <HeroRings />
+
+      {/* Ghost text decoration — hidden on mobile to avoid overflow */}
       <div
-        className="absolute inset-0 opacity-[0.03]"
+        aria-hidden="true"
+        className="hidden md:block"
         style={{
-          backgroundImage:
-            'linear-gradient(#ffffff 1px,transparent 1px),linear-gradient(90deg,#ffffff 1px,transparent 1px)',
-          backgroundSize: '60px 60px',
+          position:      'absolute',
+          right:         '-0.05em',
+          top:           '50%',
+          transform:     'translateY(-50%)',
+          fontFamily:    'var(--font-display)',
+          fontSize:      'clamp(120px, 20vw, 280px)',
+          fontWeight:    700,
+          letterSpacing: '-0.04em',
+          color:         'var(--color-gold)',
+          opacity:       0.04,
+          lineHeight:    1,
+          pointerEvents: 'none',
+          userSelect:    'none',
+          whiteSpace:    'nowrap',
         }}
-      />
+      >
+        TRADE
+      </div>
 
-      {/* Radial glow — gold, bottom left */}
-      <div className="pointer-events-none absolute -bottom-40 -left-40 h-[600px] w-[600px] rounded-full bg-gold/10 blur-[120px]" />
-      {/* Radial glow — subtle blue, top right */}
-      <div className="pointer-events-none absolute -right-40 -top-40 h-[500px] w-[500px] rounded-full bg-blue-900/20 blur-[120px]" />
+      {/* Scroll indicator */}
+      <div
+        aria-hidden="true"
+        style={{
+          position:  'absolute',
+          bottom:    40,
+          left:      '50%',
+          transform: 'translateX(-50%)',
+          display:   'flex',
+          flexDirection: 'column',
+          alignItems: 'center',
+          gap:        8,
+        }}
+      >
+        <span
+          className="label"
+          style={{ color: 'var(--color-text-faint)', fontSize: '10px' }}
+        >
+          SCROLL
+        </span>
+        <div
+          style={{
+            width:    1,
+            height:   48,
+            background: 'var(--color-line)',
+            position:   'relative',
+            overflow:   'hidden',
+          }}
+        >
+          <motion.div
+            style={{
+              position:   'absolute',
+              top:        0,
+              left:       0,
+              right:      0,
+              background: 'var(--color-gold)',
+            }}
+            animate={{ height: ['0%', '100%', '0%'], top: ['0%', '0%', '100%'] }}
+            transition={{ duration: 2, repeat: Infinity, ease: 'linear' }}
+          />
+        </div>
+      </div>
 
-      <div className="relative mx-auto w-full max-w-7xl px-4 py-20 md:px-8">
-        <div className={`flex flex-col gap-12 lg:flex-row lg:items-center ${isRTL ? 'lg:flex-row-reverse' : ''}`}>
-
-          {/* Text block */}
-          <div className="flex-1 space-y-6">
-            {/* Label pill */}
-            <span className="inline-flex items-center gap-2 rounded-full border border-gold/30 bg-gold/10 px-4 py-1.5 text-xs font-semibold text-gold">
-              🏆 {isRTL ? 'منڈی بہاؤالدین کا نمبر ۱ ٹریڈنگ پلیٹ فارم' : "Mandi Bahauddin's #1 Trading Platform"}
-            </span>
-
-            {/* Headline */}
-            <h1
-              className={`text-4xl font-extrabold leading-tight text-white md:text-5xl lg:text-6xl ${isRTL ? 'font-urdu text-right' : ''}`}
+      <div
+        className="relative z-10 mx-auto max-w-7xl px-4 md:px-8"
+        style={{ paddingTop: 'clamp(88px, 14vh, 160px)', paddingBottom: 'clamp(60px, 10vh, 120px)' }}
+      >
+        <div
+          className={`flex flex-col gap-10 lg:flex-row lg:items-center lg:gap-16 ${isRTL ? 'lg:flex-row-reverse' : ''}`}
+        >
+          {/* ── Left: Text ──────────────────────────────── */}
+          <div className="flex-1 space-y-8">
+            {/* Eyebrow label */}
+            <motion.div
+              initial={{ opacity: 0, x: -20 }}
+              animate={{ opacity: 1, x:   0  }}
+              transition={{ duration: 0.6, delay: 0.1 }}
             >
-              {t('hero.headline').split(' ').map((word, i) =>
-                word.toLowerCase().includes('trade') || word.toLowerCase().includes('پیڈیا') ? (
-                  <span key={i} className="text-gold">
-                    {word}{' '}
-                  </span>
-                ) : (
-                  <span key={i}>{word} </span>
-                )
-              )}
-            </h1>
+              <span className="label" style={{ color: 'var(--color-gold)' }}>
+                {isRTL
+                  ? 'منڈی بہاؤالدین کا نمبر ۱ ٹریڈنگ پلیٹ فارم'
+                  : "Mandi Bahauddin's No. 1 Trading Platform"}
+              </span>
+            </motion.div>
+
+            {/* Headline — word-mask reveal */}
+            <motion.h1
+              variants={WORD_REVEAL_CONTAINER}
+              initial="hidden"
+              animate="visible"
+              style={{
+                fontSize:      'var(--fs-h1)',
+                fontFamily:    'var(--font-display)',
+                fontWeight:    700,
+                lineHeight:    1.0,
+                color:         'var(--color-text)',
+                letterSpacing: '-0.01em',
+              }}
+              className={isRTL ? 'font-urdu text-right' : ''}
+            >
+              {words.map((word, i) => (
+                <span
+                  key={i}
+                  style={{ display: 'inline-block', overflow: 'hidden', marginRight: '0.25em' }}
+                >
+                  <motion.span
+                    variants={WORD_REVEAL_ITEM}
+                    style={{
+                      display: 'inline-block',
+                      color: word.toLowerCase().includes('trade') || word.toLowerCase().includes('پیڈیا')
+                        ? 'var(--color-gold)'
+                        : 'var(--color-text)',
+                    }}
+                  >
+                    {word}
+                  </motion.span>
+                </span>
+              ))}
+            </motion.h1>
 
             {/* Subtext */}
-            <p
-              className={`max-w-lg text-base leading-relaxed text-zinc-400 md:text-lg ${isRTL ? 'font-urdu text-right' : ''}`}
+            <motion.p
+              variants={FADE_UP}
+              initial="hidden"
+              animate="visible"
+              style={{
+                fontSize:   'var(--fs-body-lg)',
+                color:      'var(--color-text-mid)',
+                maxWidth:   '520px',
+                lineHeight: 1.7,
+              }}
+              className={isRTL ? 'font-urdu text-right' : ''}
             >
               {t('hero.subtext')}
-            </p>
+            </motion.p>
 
             {/* CTAs */}
-            <div className={`flex flex-wrap gap-4 ${isRTL ? 'flex-row-reverse' : ''}`}>
-              <Button size="lg" asChild>
-                <Link href="/courses">{t('hero.ctaPrimary')}</Link>
-              </Button>
-              <Button size="lg" variant="outline" asChild>
-                <Link href="/blog">{t('hero.ctaSecondary')}</Link>
-              </Button>
-            </div>
-
-            {/* Quick stats */}
-            <div className={`flex gap-8 pt-4 ${isRTL ? 'flex-row-reverse' : ''}`}>
-              {[
-                { value: '500+', label: isRTL ? 'طلباء' : 'Students' },
-                { value: '5yrs', label: isRTL ? 'تجربہ' : 'Experience' },
-                { value: '95%', label: isRTL ? 'کامیابی' : 'Accuracy' },
-              ].map(stat => (
-                <div key={stat.label} className={isRTL ? 'text-right' : ''}>
-                  <div className="text-2xl font-extrabold text-gold">{stat.value}</div>
-                  <div className="text-xs text-zinc-500">{stat.label}</div>
-                </div>
-              ))}
-            </div>
+            <motion.div
+              variants={FADE_UP}
+              initial="hidden"
+              animate="visible"
+              className={`flex flex-wrap gap-4 ${isRTL ? 'flex-row-reverse' : ''}`}
+            >
+              <Link href="/courses" className="btn-primary">
+                <span>{t('hero.ctaPrimary')}</span>
+              </Link>
+              <Link href="/blog" className="btn-outline">
+                <span>{t('hero.ctaSecondary')}</span>
+              </Link>
+            </motion.div>
           </div>
 
-          {/* Mentor / hero image */}
-          <div className="flex flex-1 items-end justify-center lg:justify-end">
-            <div className="relative">
-              {/* Gold ring */}
-              <div className="absolute inset-0 rounded-2xl bg-gradient-to-br from-gold/30 to-transparent blur-2xl" />
+          {/* ── Right: Mentor image ──────────────────────── */}
+          <motion.div
+            className={`flex flex-1 items-end w-full ${isRTL ? 'justify-start' : 'justify-center lg:justify-end'}`}
+            initial={{ opacity: 0, y: 40 }}
+            animate={{ opacity: 1, y:  0  }}
+            transition={{ duration: 0.8, delay: 0.3 }}
+          >
+            <div style={{ position: 'relative' }}>
+              {/* Gold top-border accent */}
+              <div
+                style={{
+                  position:    'absolute',
+                  top:         0,
+                  left:        0,
+                  right:       0,
+                  height:      2,
+                  background:  'var(--color-gold)',
+                  zIndex:      10,
+                }}
+              />
               {mentorImageUrl ? (
                 <Image
                   src={mentorImageUrl}
                   alt="Muhammad Saad — Mentor"
-                  width={420}
-                  height={520}
-                  className="relative z-10 rounded-2xl object-cover shadow-2xl"
+                  width={440}
+                  height={540}
                   priority
+                  style={{
+                    display:    'block',
+                    maxWidth:   '100%',
+                    border:     '1px solid var(--color-line)',
+                    objectFit:  'cover',
+                  }}
                 />
               ) : (
-                /* Placeholder card when no mentor image is set */
-                <div className="relative z-10 flex h-80 w-64 flex-col items-center justify-center rounded-2xl border border-dark-200 bg-dark-50 shadow-2xl md:h-96 md:w-80">
-                  <div className="mb-4 flex h-20 w-20 items-center justify-center rounded-full bg-gold/20">
-                    <span className="text-4xl">👤</span>
+                <div style={{ width: '380px', maxWidth: '100%' }}>
+                  {/* Chart header */}
+                  <div
+                    style={{
+                      display:        'flex',
+                      alignItems:     'center',
+                      justifyContent: 'space-between',
+                      padding:        '14px 16px',
+                      background:     'var(--color-surface)',
+                      border:         '1px solid var(--color-line)',
+                      borderBottom:   'none',
+                    }}
+                  >
+                    <div>
+                      <p className="label" style={{ color: 'var(--color-text-faint)' }}>XAUUSD</p>
+                      <p style={{ fontFamily: 'var(--font-mono)', fontSize: 'var(--fs-mono)', fontWeight: 700, color: 'var(--color-gain)' }}>
+                        2,941.40
+                      </p>
+                    </div>
+                    <p style={{ fontFamily: 'var(--font-mono)', fontSize: 'var(--fs-mono-sm)', color: 'var(--color-gain)' }}>
+                      +27.3%
+                    </p>
                   </div>
-                  <p className="text-sm font-semibold text-white">{t('mentor.name')}</p>
-                  <p className="mt-1 text-xs text-zinc-400">Head Trader & Mentor</p>
-                  {/* Chart decoration */}
-                  <div className="mt-6 flex w-full items-end justify-center gap-1 px-8 opacity-30">
-                    {[40, 65, 45, 80, 55, 90, 70, 85, 60, 95].map((h, i) => (
-                      <div
-                        key={i}
-                        className="w-3 rounded-t bg-gold"
-                        style={{ height: `${h * 0.6}px` }}
-                      />
-                    ))}
-                  </div>
+                  <AreaChart data={HERO_CHART_DATA} height={260} />
+                  <p className="label" style={{ color: 'var(--color-text-faint)', padding: '10px 16px', background: 'var(--color-surface)', border: '1px solid var(--color-line)', borderTop: 'none' }}>
+                    Gold (XAUUSD) — 8 Month Performance
+                  </p>
                 </div>
               )}
             </div>
-          </div>
+          </motion.div>
         </div>
+
+        {/* ── Stat counters ──────────────────────────────── */}
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y:  0  }}
+          transition={{ duration: 0.6, delay: 0.7 }}
+          style={{ marginTop: '64px' }}
+        >
+          <StatsCounter
+            stats={HERO_STATS}
+            className={`grid-cols-2 md:grid-cols-4 ${isRTL ? 'text-right' : ''}`}
+          />
+        </motion.div>
       </div>
     </section>
   )

@@ -1,29 +1,28 @@
 import { cn } from '@/lib/utils'
 import { cva, type VariantProps } from 'class-variance-authority'
 import { forwardRef } from 'react'
-import { Slot } from '@radix-ui/react-slot'
 
 const buttonVariants = cva(
-  'inline-flex items-center justify-center gap-2 rounded-lg font-semibold transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-gold/50 disabled:opacity-50 disabled:cursor-not-allowed',
+  'inline-flex items-center justify-center gap-2 font-semibold transition-all duration-200 focus:outline-none disabled:opacity-50 disabled:cursor-not-allowed',
   {
     variants: {
       variant: {
         primary:
-          'bg-gold text-dark hover:bg-gold-600 active:scale-95',
+          'bg-gold text-void border-2 border-gold hover:bg-gold-hi',
         outline:
-          'border border-gold text-gold hover:bg-gold/10 active:scale-95',
+          'border-2 border-gold text-gold hover:bg-gold-dim',
         ghost:
-          'text-zinc-300 hover:text-white hover:bg-white/5 active:scale-95',
+          'text-text-mid hover:text-gold',
         danger:
-          'bg-red-600 text-white hover:bg-red-700 active:scale-95',
+          'bg-loss text-void hover:opacity-90',
         'danger-outline':
-          'border border-red-500 text-red-400 hover:bg-red-500/10 active:scale-95',
+          'border border-loss text-loss hover:bg-loss/10',
       },
       size: {
-        sm:  'px-3 py-1.5 text-sm',
-        md:  'px-5 py-2.5 text-sm',
-        lg:  'px-7 py-3 text-base',
-        icon:'p-2',
+        sm:   'px-3 py-1.5 text-sm',
+        md:   'px-5 py-2.5 text-sm',
+        lg:   'px-7 py-3 text-base',
+        icon: 'p-2',
       },
     },
     defaultVariants: {
@@ -35,21 +34,16 @@ const buttonVariants = cva(
 
 export interface ButtonProps
   extends React.ButtonHTMLAttributes<HTMLButtonElement>,
-    VariantProps<typeof buttonVariants> {
-  asChild?: boolean
-}
+    VariantProps<typeof buttonVariants> {}
 
 const Button = forwardRef<HTMLButtonElement, ButtonProps>(
-  ({ className, variant, size, asChild = false, ...props }, ref) => {
-    const Comp = asChild ? Slot : 'button'
-    return (
-      <Comp
-        ref={ref}
-        className={cn(buttonVariants({ variant, size }), className)}
-        {...props}
-      />
-    )
-  }
+  ({ className, variant, size, ...props }, ref) => (
+    <button
+      ref={ref}
+      className={cn(buttonVariants({ variant, size }), className)}
+      {...props}
+    />
+  )
 )
 Button.displayName = 'Button'
 

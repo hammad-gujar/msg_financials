@@ -1,177 +1,362 @@
 'use client'
 
-import Image                  from 'next/image'
-import { X, MessageCircle }   from 'lucide-react'
-import { useTranslation }     from '@/lib/i18n/TranslationContext'
-import { localize }           from '@/lib/i18n/content'
-import { Badge }              from '@/components/ui/badge'
-import { Button }             from '@/components/ui/button'
-import type { Course }        from '@/lib/supabase/types'
+import Image from 'next/image'
+import { useTranslation } from '@/lib/i18n/TranslationContext'
+import { localize }       from '@/lib/i18n/content'
+import { Icon }           from '@/components/Icon'
+import { StatusBadge }    from '@/components/StatusBadge'
+import type { Course }    from '@/lib/supabase/types'
 
-interface Props {
-  course:   Course
-  onClose:  () => void
+interface CourseEnrollModalProps {
+  course:  Course
+  onClose: () => void
 }
 
 const STEPS_PAID = [
-  { key: 'courses.modal.step1', icon: '📱' },
-  { key: 'courses.modal.step2', icon: '💳' },
-  { key: 'courses.modal.step3', icon: '🔑' },
+  { key: 'courses.modal.step1' },
+  { key: 'courses.modal.step2' },
+  { key: 'courses.modal.step3' },
 ]
 
-// Payment info — update these with real account details
 const PAYMENT = {
-  bank:       'Meezan Bank',
-  account:    '0123-4567890-1',
-  name:       'Muhammad Saad',
-  easypaisa:  '0312-XXXXXXX',
-  jazzcash:   '0312-XXXXXXX',
-  whatsapp:   '0312-XXXXXXX',
+  bank:      'Meezan Bank',
+  account:   '0123-4567890-1',
+  name:      'Muhammad Saad',
+  easypaisa: '0312-XXXXXXX',
+  jazzcash:  '0312-XXXXXXX',
+  whatsapp:  '0312-XXXXXXX',
 }
 
-export function CourseEnrollModal({ course, onClose }: Props) {
+export function CourseEnrollModal({ course, onClose }: CourseEnrollModalProps): React.JSX.Element {
   const { t, locale, isRTL } = useTranslation()
   const isFree = Number(course.price) === 0
 
   const title       = localize(course, 'title',       locale)
   const description = localize(course, 'description', locale)
 
-  function handleBackdropClick(e: React.MouseEvent<HTMLDivElement>) {
+  function handleBackdropClick(e: React.MouseEvent<HTMLDivElement>): void {
     if (e.target === e.currentTarget) onClose()
   }
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 px-4 py-8 backdrop-blur-sm"
       onClick={handleBackdropClick}
+      style={{
+        position:       'fixed',
+        inset:          0,
+        zIndex:         50,
+        display:        'flex',
+        alignItems:     'center',
+        justifyContent: 'center',
+        background:     'rgba(8,23,37,0.85)',
+        padding:        '24px 16px',
+      }}
     >
       <div
-        className={`relative flex w-full max-w-2xl flex-col overflow-y-auto rounded-2xl border border-dark-200 bg-dark-50 shadow-2xl max-h-[90vh] ${isRTL ? 'text-right' : ''}`}
         onClick={e => e.stopPropagation()}
+        style={{
+          position:   'relative',
+          width:      '100%',
+          maxWidth:   '640px',
+          maxHeight:  '90vh',
+          overflowY:  'auto',
+          background: 'var(--color-surface)',
+          border:     '1px solid var(--color-line)',
+          borderTop:  '2px solid var(--color-gold)',
+          display:    'flex',
+          flexDirection: 'column',
+        }}
+        className={isRTL ? 'text-right' : ''}
       >
         {/* Close button */}
         <button
           onClick={onClose}
-          className="absolute right-4 top-4 z-10 rounded-full bg-dark-100 p-1.5 text-zinc-400 hover:text-white transition-colors"
+          aria-label="Close"
+          style={{
+            position:       'absolute',
+            right:          '16px',
+            top:            '16px',
+            zIndex:         10,
+            background:     'var(--color-panel)',
+            border:         '1px solid var(--color-line)',
+            color:          'var(--color-text-mid)',
+            padding:        '6px',
+            cursor:         'pointer',
+            display:        'flex',
+            alignItems:     'center',
+            justifyContent: 'center',
+          }}
         >
-          <X size={18} />
+          <Icon name="close" size={16} />
         </button>
 
         {/* Cover image */}
-        <div className="relative h-48 w-full flex-shrink-0 overflow-hidden bg-dark-100">
+        <div
+          style={{
+            position:    'relative',
+            height:      '200px',
+            overflow:    'hidden',
+            flexShrink:  0,
+            background:  'var(--color-panel)',
+          }}
+        >
           {course.cover_image ? (
-            <Image src={course.cover_image} alt={title} fill className="object-cover" />
+            <Image src={course.cover_image} alt={title} fill style={{ objectFit: 'cover' }} />
           ) : (
-            <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-dark-200 to-dark-100">
-              <span className="text-7xl opacity-20">📚</span>
+            <div
+              style={{
+                display:        'flex',
+                height:         '100%',
+                alignItems:     'center',
+                justifyContent: 'center',
+              }}
+            >
+              <Icon name="book-open" size={64} className="" />
             </div>
           )}
-          {/* Gradient overlay */}
-          <div className="absolute inset-0 bg-gradient-to-t from-dark-50 to-transparent" />
         </div>
 
-        <div className="flex flex-col gap-6 p-6">
+        <div style={{ padding: '24px', display: 'flex', flexDirection: 'column', gap: '24px' }}>
           {/* Course header */}
-          <div className="space-y-2">
-            <div className={`flex flex-wrap items-center gap-2 ${isRTL ? 'flex-row-reverse' : ''}`}>
-              <Badge variant="zinc">{t(`courses.mode.${course.mode}`)}</Badge>
-              <Badge variant={isFree ? 'green' : 'gold'}>
-                {isFree ? t('courses.free') : `PKR ${Number(course.price).toLocaleString()}`}
-              </Badge>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
+              <StatusBadge status={course.mode} />
+              <StatusBadge status={isFree ? 'active' : 'pending'} />
+              {!isFree && (
+                <span
+                  style={{
+                    fontFamily: 'var(--font-mono)',
+                    fontSize:   'var(--fs-mono-sm)',
+                    color:      'var(--color-gold)',
+                    padding:    '3px 10px',
+                    border:     '1px solid var(--color-gold-border)',
+                    background: 'var(--color-gold-dim)',
+                  }}
+                >
+                  PKR {Number(course.price).toLocaleString()}
+                </span>
+              )}
             </div>
-            <h2 className={`text-2xl font-extrabold text-white ${isRTL ? 'font-urdu' : ''}`}>
+            <h2
+              style={{
+                fontFamily:    'var(--font-display)',
+                fontSize:      'var(--fs-h2)',
+                fontWeight:    600,
+                color:         'var(--color-text)',
+                letterSpacing: '-0.01em',
+              }}
+              className={isRTL ? 'font-urdu' : ''}
+            >
               {title}
             </h2>
-            <p className={`text-sm leading-relaxed text-zinc-400 ${isRTL ? 'font-urdu' : ''}`}>
+            <p
+              style={{
+                fontSize:   'var(--fs-body-sm)',
+                color:      'var(--color-text-mid)',
+                lineHeight: 1.7,
+              }}
+              className={isRTL ? 'font-urdu' : ''}
+            >
               {description}
             </p>
           </div>
 
-          <div className="h-px bg-dark-200" />
+          <div style={{ height: '1px', background: 'var(--color-line)' }} />
 
           {/* Enrollment steps */}
           <div>
-            <h3 className="mb-4 font-bold text-white">{t('courses.modal.howToEnroll')}</h3>
-
+            <h3
+              style={{
+                fontFamily:    'var(--font-display)',
+                fontSize:      'var(--fs-h3)',
+                fontWeight:    600,
+                color:         'var(--color-text)',
+                marginBottom:  '20px',
+              }}
+            >
+              {t('courses.modal.howToEnroll')}
+            </h3>
 
             {isFree ? (
-              /* Free course steps */
-              <div className="space-y-3">
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
                 {[
-                  { icon: '🎓', text: t('courses.modal.freeStep1') },
-                  { icon: '📱', text: t('courses.modal.freeStep2') },
+                  t('courses.modal.freeStep1'),
+                  t('courses.modal.freeStep2'),
                 ].map((step, i) => (
-                  <div key={i} className={`flex items-start gap-3 ${isRTL ? 'flex-row-reverse' : ''}`}>
-                    <span className="mt-0.5 flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full bg-gold/15 text-base">
-                      {step.icon}
+                  <div
+                    key={i}
+                    style={{
+                      display:    'flex',
+                      alignItems: 'flex-start',
+                      gap:        '12px',
+                    }}
+                    className={isRTL ? 'flex-row-reverse' : ''}
+                  >
+                    <span
+                      style={{
+                        fontFamily:    'var(--font-mono)',
+                        fontSize:      '10px',
+                        fontWeight:    700,
+                        color:         'var(--color-gold)',
+                        background:    'var(--color-gold-dim)',
+                        border:        '1px solid var(--color-gold-border)',
+                        width:         '24px',
+                        height:        '24px',
+                        display:       'flex',
+                        alignItems:    'center',
+                        justifyContent: 'center',
+                        flexShrink:    0,
+                        marginTop:     '2px',
+                      }}
+                    >
+                      {i + 1}
                     </span>
-                    <p className={`text-sm text-zinc-300 leading-relaxed pt-1 ${isRTL ? 'font-urdu' : ''}`}>
-                      {step.text}
+                    <p
+                      style={{
+                        fontSize:   'var(--fs-body-sm)',
+                        color:      'var(--color-text-mid)',
+                        lineHeight: 1.7,
+                      }}
+                      className={isRTL ? 'font-urdu' : ''}
+                    >
+                      {step}
                     </p>
                   </div>
                 ))}
               </div>
             ) : (
-              /* Paid course steps */
-              <div className="space-y-4">
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
                 {STEPS_PAID.map((step, i) => (
-                  <div key={i} className={`flex items-start gap-3 ${isRTL ? 'flex-row-reverse' : ''}`}>
-                    <div className="flex flex-col items-center gap-1">
-                      <span className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full bg-gold/15 text-base">
-                        {step.icon}
-                      </span>
-                      {i < STEPS_PAID.length - 1 && (
-                        <div className="h-4 w-px bg-dark-300" />
-                      )}
-                    </div>
-                    <div className={`pb-2 ${isRTL ? 'text-right' : ''}`}>
-                      <p className={`text-sm font-semibold text-white ${isRTL ? 'font-urdu' : ''}`}>
+                  <div
+                    key={i}
+                    style={{
+                      display:    'flex',
+                      alignItems: 'flex-start',
+                      gap:        '12px',
+                    }}
+                    className={isRTL ? 'flex-row-reverse' : ''}
+                  >
+                    <span
+                      style={{
+                        fontFamily:    'var(--font-mono)',
+                        fontSize:      '10px',
+                        fontWeight:    700,
+                        color:         'var(--color-gold)',
+                        background:    'var(--color-gold-dim)',
+                        border:        '1px solid var(--color-gold-border)',
+                        width:         '24px',
+                        height:        '24px',
+                        display:       'flex',
+                        alignItems:    'center',
+                        justifyContent: 'center',
+                        flexShrink:    0,
+                        marginTop:     '2px',
+                      }}
+                    >
+                      {i + 1}
+                    </span>
+                    <div className={isRTL ? 'text-right' : ''}>
+                      <p
+                        style={{
+                          fontFamily: 'var(--font-display)',
+                          fontSize:   '14px',
+                          fontWeight: 600,
+                          color:      'var(--color-text)',
+                        }}
+                        className={isRTL ? 'font-urdu' : ''}
+                      >
                         {t(`${step.key}.title`)}
                       </p>
-                      <p className={`mt-0.5 text-sm text-zinc-400 leading-relaxed ${isRTL ? 'font-urdu' : ''}`}>
+                      <p
+                        style={{
+                          fontSize:   'var(--fs-body-sm)',
+                          color:      'var(--color-text-mid)',
+                          lineHeight: 1.7,
+                          marginTop:  '4px',
+                        }}
+                        className={isRTL ? 'font-urdu' : ''}
+                      >
                         {t(`${step.key}.desc`)}
                       </p>
                     </div>
                   </div>
                 ))}
 
-                {/* Payment details box */}
-                <div className="rounded-xl border border-gold/20 bg-gold/5 p-4 space-y-2">
-                  <p className="text-xs font-bold uppercase tracking-widest text-gold">
+                {/* Payment details */}
+                <div
+                  style={{
+                    border:     '1px solid var(--color-gold-border)',
+                    background: 'var(--color-gold-dim)',
+                    padding:    '16px',
+                    marginTop:  '8px',
+                  }}
+                >
+                  <p
+                    className="label"
+                    style={{ color: 'var(--color-gold)', marginBottom: '12px' }}
+                  >
                     {t('courses.modal.paymentDetails')}
                   </p>
-                  <div className={`grid grid-cols-2 gap-x-4 gap-y-1.5 text-xs ${isRTL ? 'text-right' : ''}`}>
-                    <span className="text-zinc-500">Bank</span>
-                    <span className="text-zinc-200">{PAYMENT.bank}</span>
-                    <span className="text-zinc-500">Account #</span>
-                    <span className="font-mono text-zinc-200">{PAYMENT.account}</span>
-                    <span className="text-zinc-500">Account Name</span>
-                    <span className="text-zinc-200">{PAYMENT.name}</span>
-                    <span className="text-zinc-500">Easypaisa</span>
-                    <span className="font-mono text-zinc-200">{PAYMENT.easypaisa}</span>
-                    <span className="text-zinc-500">JazzCash</span>
-                    <span className="font-mono text-zinc-200">{PAYMENT.jazzcash}</span>
+                  <div
+                    style={{
+                      display:             'grid',
+                      gridTemplateColumns: '1fr 1fr',
+                      gap:                 '6px 16px',
+                    }}
+                    className={isRTL ? 'text-right' : ''}
+                  >
+                    {[
+                      ['Bank',         PAYMENT.bank],
+                      ['Account #',    PAYMENT.account],
+                      ['Name',         PAYMENT.name],
+                      ['Easypaisa',    PAYMENT.easypaisa],
+                      ['JazzCash',     PAYMENT.jazzcash],
+                    ].map(([label, val]) => (
+                      <>
+                        <span
+                          key={`${label}-l`}
+                          style={{ fontSize: 'var(--fs-body-sm)', color: 'var(--color-text-faint)' }}
+                        >
+                          {label}
+                        </span>
+                        <span
+                          key={`${label}-v`}
+                          style={{
+                            fontFamily: 'var(--font-mono)',
+                            fontSize:   'var(--fs-mono-sm)',
+                            color:      'var(--color-text)',
+                          }}
+                        >
+                          {val}
+                        </span>
+                      </>
+                    ))}
                   </div>
                 </div>
               </div>
             )}
           </div>
 
-          {/* CTA */}
-          <div className={`flex items-center gap-3 pt-2 ${isRTL ? 'flex-row-reverse' : ''}`}>
-            <Button
-              size="lg"
-              className="flex-1 gap-2"
+          {/* CTAs */}
+          <div
+            style={{ display: 'flex', gap: '12px', paddingTop: '8px' }}
+            className={isRTL ? 'flex-row-reverse' : ''}
+          >
+            <button
+              className="btn-primary"
+              style={{ flex: 1 }}
               onClick={() =>
-                window.open(`https://wa.me/92${PAYMENT.whatsapp.replace(/^0/, '').replace(/-/g, '')}?text=${encodeURIComponent(`Hi, I want to enroll in: ${title}`)}`, '_blank')
+                window.open(
+                  `https://wa.me/92${PAYMENT.whatsapp.replace(/^0/, '').replace(/-/g, '')}?text=${encodeURIComponent(`Hi, I want to enroll in: ${title}`)}`,
+                  '_blank',
+                )
               }
             >
-              <MessageCircle size={18} />
-              {t('courses.modal.whatsapp')}
-            </Button>
-            <Button variant="ghost" size="lg" onClick={onClose}>
+              <span>{t('courses.modal.whatsapp')}</span>
+            </button>
+            <button className="btn-ghost" onClick={onClose}>
               {t('common.cancel')}
-            </Button>
+            </button>
           </div>
         </div>
       </div>

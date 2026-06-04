@@ -50,7 +50,7 @@
   },
 
   "services": {
-    "sectionTitle": { "en": "Services",             "ur": "خدمات" },
+    "sectionTitle": { "en": "Professional Trading Services",  "ur": "پیشہ ورانہ ٹریڈنگ خدمات" },
     "courses": {
       "title":      { "en": "Trading Courses",      "ur": "ٹریڈنگ کورسز" },
       "desc":       { "en": "Beginner to Pro. Online & physical classes.", "ur": "ابتدائی سے پرو تک۔ آن لائن اور فزیکل کلاسز۔" },
@@ -81,18 +81,18 @@
   },
 
   "latestAnalysis": {
-    "sectionTitle": { "en": "Latest Analysis",      "ur": "تازہ ترین تجزیہ" },
-    "viewAll":      { "en": "View All Posts",        "ur": "تمام پوسٹس دیکھیں" }
+    "sectionTitle": { "en": "Trading Analysis & Market Insights", "ur": "تازہ ترین تجزیہ اور مارکیٹ بصیرت" },
+    "viewAll":      { "en": "View All Articles",     "ur": "تمام مضامین دیکھیں" }
   },
 
   "mentor": {
-    "sectionTitle": { "en": "Meet Your Mentor",     "ur": "اپنے استاد سے ملیں" },
+    "sectionTitle": { "en": "Expert Trading Mentor",  "ur": "اپنے ماہر استاد سے ملیں" },
     "name":         { "en": "Muhammad Saad",        "ur": "محمد سعد" },
     "bio":          { "en": "Founder of MSG Financials. 5 years of professional trading experience. His mission is your financial freedom.", "ur": "MSG Financials کے بانی۔ ۵ سال کا پیشہ ورانہ ٹریڈنگ تجربہ۔ ان کا مشن آپ کو مالی آزادی دلانا ہے۔" }
   },
 
   "blog": {
-    "pageTitle":    { "en": "Blog",                 "ur": "بلاگ" },
+    "pageTitle":    { "en": "Market Analysis & Trading Insights", "ur": "مارکیٹ تجزیہ اور ٹریڈنگ بصیرت" },
     "pageSubtext":  { "en": "Market analysis, forecasts, and trading education.", "ur": "مارکیٹ تجزیہ، پیشگوئیاں، اور ٹریڈنگ تعلیم۔" },
     "noPostsFound": { "en": "No posts found.",      "ur": "کوئی پوسٹ نہیں ملی۔" },
     "category": {
@@ -103,7 +103,7 @@
   },
 
   "courses": {
-    "pageTitle":      { "en": "Courses",            "ur": "کورسز" },
+    "pageTitle":      { "en": "Trading Courses & Financial Education", "ur": "ٹریڈنگ کورسز اور مالیاتی تعلیم" },
     "pageSubtext":    { "en": "From beginner to professional — learn at your pace.", "ur": "ابتدائی سے پیشہ ور تک — اپنی رفتار سے سیکھیں۔" },
     "free":           { "en": "Free",               "ur": "مفت" },
     "enroll":         { "en": "Enroll Now",         "ur": "ابھی داخلہ لیں" },

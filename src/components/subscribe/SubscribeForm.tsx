@@ -1,7 +1,7 @@
 'use client'
 
 import { useState }         from 'react'
-import { MessageCircle }    from 'lucide-react'
+import { Icon }            from '@/components/Icon'
 import { useTranslation }   from '@/lib/i18n/TranslationContext'
 import { Button }           from '@/components/ui/button'
 import { Input }            from '@/components/ui/input'
@@ -73,8 +73,8 @@ export function SubscribeForm({ plan }: Props) {
     return (
       <div className="mx-auto max-w-xl px-4 py-24 text-center">
         <div className="mb-6 text-6xl">✅</div>
-        <h2 className="text-2xl font-extrabold text-white mb-3">{t('subscribe.successTitle')}</h2>
-        <p className="text-zinc-400 mb-8">{t('subscribe.successDesc')}</p>
+        <h2 className="text-2xl font-extrabold text-text mb-3">{t('subscribe.successTitle')}</h2>
+        <p className="text-text-mid mb-8">{t('subscribe.successDesc')}</p>
         <Button
           size="lg"
           className="gap-2"
@@ -85,7 +85,7 @@ export function SubscribeForm({ plan }: Props) {
             )
           }
         >
-          <MessageCircle size={18} />
+          <Icon name="whatsapp" size={18} />
           {t('subscribe.whatsappCta')}
         </Button>
       </div>
@@ -96,8 +96,8 @@ export function SubscribeForm({ plan }: Props) {
     <div className="mx-auto max-w-5xl px-4 py-16 md:px-8">
       {/* Header */}
       <div className={`mb-12 ${isRTL ? 'text-right' : ''}`}>
-        <h1 className="text-4xl font-extrabold text-white">{t('subscribe.pageTitle')}</h1>
-        <p className="mt-2 text-zinc-400">{t('subscribe.pageSubtext')}</p>
+        <h1 className="text-4xl font-extrabold text-text">{t('subscribe.pageTitle')}</h1>
+        <p className="mt-2 text-text-mid">{t('subscribe.pageSubtext')}</p>
         <div className={`mt-4 h-1 w-16 rounded-full bg-gold ${isRTL ? 'ml-auto' : ''}`} />
       </div>
 
@@ -108,7 +108,7 @@ export function SubscribeForm({ plan }: Props) {
 
           {/* Steps */}
           <div>
-            <h2 className="mb-5 font-bold text-white text-lg">{t('subscribe.howItWorks')}</h2>
+            <h2 className="mb-5 font-bold text-text text-lg">{t('subscribe.howItWorks')}</h2>
             <div className="space-y-5">
               {STEPS.map((step, i) => (
                 <div key={i} className={`flex items-start gap-3 ${isRTL ? 'flex-row-reverse' : ''}`}>
@@ -116,13 +116,13 @@ export function SubscribeForm({ plan }: Props) {
                     <span className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-gold/15 text-lg">
                       {step.icon}
                     </span>
-                    {i < STEPS.length - 1 && <div className="h-5 w-px bg-dark-300" />}
+                    {i < STEPS.length - 1 && <div className="h-5 w-px bg-base-300" />}
                   </div>
                   <div className={`pb-2 pt-1 ${isRTL ? 'text-right' : ''}`}>
-                    <p className={`text-sm font-semibold text-white ${isRTL ? 'font-urdu' : ''}`}>
+                    <p className={`text-sm font-semibold text-text ${isRTL ? 'font-urdu' : ''}`}>
                       {t(step.titleKey)}
                     </p>
-                    <p className={`mt-0.5 text-sm text-zinc-400 leading-relaxed ${isRTL ? 'font-urdu' : ''}`}>
+                    <p className={`mt-0.5 text-sm text-text-mid leading-relaxed ${isRTL ? 'font-urdu' : ''}`}>
                       {t(step.descKey)}
                     </p>
                   </div>
@@ -132,40 +132,40 @@ export function SubscribeForm({ plan }: Props) {
           </div>
 
           {/* Payment details */}
-          <div className="rounded-xl border border-gold/20 bg-gold/5 p-5 space-y-3">
+          <div className=" border border-gold/20 bg-gold/5 p-5 space-y-3">
             <p className="text-xs font-bold uppercase tracking-widest text-gold">
               {t('subscribe.paymentDetails')}
             </p>
             <div className={`grid grid-cols-2 gap-x-4 gap-y-2 text-xs ${isRTL ? 'text-right' : ''}`}>
-              <span className="text-zinc-500">Bank</span>
-              <span className="text-zinc-200">{PAYMENT.bank}</span>
-              <span className="text-zinc-500">Account #</span>
-              <span className="font-mono text-zinc-200">{PAYMENT.account}</span>
-              <span className="text-zinc-500">Account Name</span>
-              <span className="text-zinc-200">{PAYMENT.name}</span>
-              <span className="text-zinc-500">Easypaisa</span>
-              <span className="font-mono text-zinc-200">{PAYMENT.easypaisa}</span>
-              <span className="text-zinc-500">JazzCash</span>
-              <span className="font-mono text-zinc-200">{PAYMENT.jazzcash}</span>
+              <span className="text-text-faint">Bank</span>
+              <span className="text-text">{PAYMENT.bank}</span>
+              <span className="text-text-faint">Account #</span>
+              <span className="font-mono text-text">{PAYMENT.account}</span>
+              <span className="text-text-faint">Account Name</span>
+              <span className="text-text">{PAYMENT.name}</span>
+              <span className="text-text-faint">Easypaisa</span>
+              <span className="font-mono text-text">{PAYMENT.easypaisa}</span>
+              <span className="text-text-faint">JazzCash</span>
+              <span className="font-mono text-text">{PAYMENT.jazzcash}</span>
             </div>
           </div>
 
           {/* Pricing */}
           {plan && (
-            <div className="rounded-xl border border-dark-200 bg-dark-50 p-5 space-y-3">
-              <p className="text-xs font-bold uppercase tracking-widest text-zinc-400">
+            <div className=" border border-line bg-surface p-5 space-y-3">
+              <p className="text-xs font-bold uppercase tracking-widest text-text-mid">
                 {t('subscribe.pricing')}
               </p>
               <div className="flex gap-4">
-                <div className="flex-1 rounded-lg bg-dark-100 p-4 text-center">
-                  <p className="text-xs text-zinc-500 mb-1">{t('subscribe.monthly')}</p>
-                  <p className="text-xl font-extrabold text-white">PKR {monthlyPrice.toLocaleString()}</p>
-                  <p className="text-xs text-zinc-500 mt-1">{t('subscribe.perMonth')}</p>
+                <div className="flex-1  bg-panel p-4 text-center">
+                  <p className="text-xs text-text-faint mb-1">{t('subscribe.monthly')}</p>
+                  <p className="text-xl font-extrabold text-text">PKR {monthlyPrice.toLocaleString()}</p>
+                  <p className="text-xs text-text-faint mt-1">{t('subscribe.perMonth')}</p>
                 </div>
-                <div className="flex-1 rounded-lg border border-gold/30 bg-gold/5 p-4 text-center">
+                <div className="flex-1  border border-gold/30 bg-gold/5 p-4 text-center">
                   <p className="text-xs text-gold mb-1">{t('subscribe.yearly')}</p>
-                  <p className="text-xl font-extrabold text-white">PKR {yearlyPrice.toLocaleString()}</p>
-                  <p className="text-xs text-zinc-500 mt-1">{t('subscribe.perYear')}</p>
+                  <p className="text-xl font-extrabold text-text">PKR {yearlyPrice.toLocaleString()}</p>
+                  <p className="text-xs text-text-faint mt-1">{t('subscribe.perYear')}</p>
                 </div>
               </div>
             </div>
@@ -175,11 +175,11 @@ export function SubscribeForm({ plan }: Props) {
         {/* RIGHT — Registration form */}
         <div>
           <div className="card p-6">
-            <h2 className="mb-6 font-bold text-white text-lg">{t('subscribe.formTitle')}</h2>
+            <h2 className="mb-6 font-bold text-text text-lg">{t('subscribe.formTitle')}</h2>
 
             <form onSubmit={handleSubmit} className="space-y-4">
               <div>
-                <label className="block mb-1.5 text-xs text-zinc-400">{t('subscribe.fullName')} *</label>
+                <label className="block mb-1.5 text-xs text-text-mid">{t('subscribe.fullName')} *</label>
                 <Input
                   value={form.full_name}
                   onChange={e => setForm(f => ({ ...f, full_name: e.target.value }))}
@@ -189,7 +189,7 @@ export function SubscribeForm({ plan }: Props) {
               </div>
 
               <div>
-                <label className="block mb-1.5 text-xs text-zinc-400">{t('subscribe.email')} *</label>
+                <label className="block mb-1.5 text-xs text-text-mid">{t('subscribe.email')} *</label>
                 <Input
                   type="email"
                   value={form.email}
@@ -199,7 +199,7 @@ export function SubscribeForm({ plan }: Props) {
               </div>
 
               <div>
-                <label className="block mb-1.5 text-xs text-zinc-400">{t('subscribe.whatsapp')} *</label>
+                <label className="block mb-1.5 text-xs text-text-mid">{t('subscribe.whatsapp')} *</label>
                 <Input
                   value={form.whatsapp}
                   onChange={e => setForm(f => ({ ...f, whatsapp: e.target.value }))}
@@ -208,7 +208,7 @@ export function SubscribeForm({ plan }: Props) {
               </div>
 
               <div>
-                <label className="block mb-1.5 text-xs text-zinc-400">{t('subscribe.city')}</label>
+                <label className="block mb-1.5 text-xs text-text-mid">{t('subscribe.city')}</label>
                 <Input
                   value={form.city}
                   onChange={e => setForm(f => ({ ...f, city: e.target.value }))}
@@ -219,22 +219,22 @@ export function SubscribeForm({ plan }: Props) {
 
               {/* Plan selector */}
               <div>
-                <label className="block mb-2 text-xs text-zinc-400">{t('subscribe.selectPlan')}</label>
+                <label className="block mb-2 text-xs text-text-mid">{t('subscribe.selectPlan')}</label>
                 <div className="grid grid-cols-2 gap-3">
                   {(['monthly', 'yearly'] as const).map(p => (
                     <button
                       key={p}
                       type="button"
                       onClick={() => setForm(f => ({ ...f, plan: p }))}
-                      className={`rounded-lg border p-3 text-left transition-colors ${
+                      className={` border p-3 text-left transition-colors ${
                         form.plan === p
                           ? 'border-gold bg-gold/10 text-gold'
-                          : 'border-dark-200 bg-dark-100 text-zinc-400 hover:border-dark-100'
+                          : 'border-line bg-panel text-text-mid hover:border-line'
                       }`}
                     >
                       <p className="text-xs font-semibold capitalize">{t(`subscribe.${p}`)}</p>
                       {plan && (
-                        <p className="text-sm font-bold mt-0.5 text-white">
+                        <p className="text-sm font-bold mt-0.5 text-text">
                           PKR {(p === 'monthly' ? monthlyPrice : yearlyPrice).toLocaleString()}
                         </p>
                       )}
@@ -244,28 +244,28 @@ export function SubscribeForm({ plan }: Props) {
               </div>
 
               <div>
-                <label className="block mb-1.5 text-xs text-zinc-400">{t('subscribe.message')}</label>
+                <label className="block mb-1.5 text-xs text-text-mid">{t('subscribe.message')}</label>
                 <textarea
                   value={form.message}
                   onChange={e => setForm(f => ({ ...f, message: e.target.value }))}
                   rows={3}
                   placeholder={t('subscribe.messagePlaceholder')}
                   dir={isRTL ? 'rtl' : 'ltr'}
-                  className="w-full rounded-lg border border-dark-200 bg-dark-50 px-3 py-2.5 text-sm text-white placeholder:text-zinc-500 focus:outline-none focus:ring-2 focus:ring-gold/50 resize-none"
+                  className="w-full  border border-line bg-surface px-3 py-2.5 text-sm text-text placeholder:text-text-faint focus:outline-none focus:ring-2 focus:ring-gold/50 resize-none"
                 />
               </div>
 
-              {error && <p className="text-sm text-red-400">{error}</p>}
+              {error && <p className="text-sm text-loss">{error}</p>}
 
               {selectedPrice > 0 && (
-                <div className="rounded-lg bg-gold/5 border border-gold/20 px-4 py-3 text-sm text-zinc-300">
+                <div className=" bg-gold/5 border border-gold/20 px-4 py-3 text-sm text-text-mid">
                   {t('subscribe.totalDue')}:{' '}
                   <span className="font-bold text-gold">PKR {selectedPrice.toLocaleString()}</span>
                 </div>
               )}
 
               <Button type="submit" size="lg" className="w-full gap-2" disabled={submitting}>
-                <MessageCircle size={18} />
+                <Icon name="whatsapp" size={18} />
                 {submitting ? t('subscribe.submitting') : t('subscribe.submitBtn')}
               </Button>
             </form>

@@ -1,15 +1,15 @@
 'use client'
 
 import { useState, useEffect, useCallback } from 'react'
-import { createClient }    from '@/lib/supabase/client'
-import { Button }          from '@/components/ui/button'
-import type { FeatureFlag } from '@/lib/supabase/types'
+import { createClient }                     from '@/lib/supabase/client'
+import { AdminHeader }                      from '@/components/admin/AdminHeader'
+import type { FeatureFlag }                  from '@/lib/supabase/types'
 
-export default function AdminFeatureFlagsPage() {
+export default function AdminFeatureFlagsPage(): React.JSX.Element {
   const supabase = createClient()
-  const [flags,   setFlags]   = useState<FeatureFlag[]>([])
-  const [saving,  setSaving]  = useState<string | null>(null)
-  const [saved,   setSaved]   = useState<string | null>(null)
+  const [flags,  setFlags]  = useState<FeatureFlag[]>([])
+  const [saving, setSaving] = useState<string | null>(null)
+  const [saved,  setSaved]  = useState<string | null>(null)
 
   const load = useCallback(async () => {
     const { data } = await supabase.from('feature_flags').select('*')
@@ -20,10 +20,7 @@ export default function AdminFeatureFlagsPage() {
 
   async function handleToggle(flag: FeatureFlag) {
     setSaving(flag.key)
-    await supabase
-      .from('feature_flags')
-      .update({ value: !flag.value, updated_at: new Date().toISOString() })
-      .eq('key', flag.key)
+    await supabase.from('feature_flags').update({ value: !flag.value, updated_at: new Date().toISOString() }).eq('key', flag.key)
     setSaving(null)
     setSaved(flag.key)
     setTimeout(() => setSaved(null), 2000)
@@ -31,67 +28,94 @@ export default function AdminFeatureFlagsPage() {
   }
 
   return (
-    <div className="space-y-6 max-w-2xl">
-      <div>
-        <h1 className="text-2xl font-extrabold text-white">Feature Flags</h1>
-        <p className="mt-1 text-sm text-zinc-400">
-          Toggle features on or off for all users instantly — no code changes needed.
-        </p>
-      </div>
+    <div style={{ maxWidth: '640px' }}>
+      <AdminHeader title="Feature Flags" eyebrow="Settings" />
+      <p style={{ fontFamily: 'var(--font-body)', fontSize: 'var(--fs-body-sm)', color: 'var(--color-text-mid)', marginTop: '-16px', marginBottom: '32px' }}>
+        Toggle features on or off instantly — no code changes needed.
+      </p>
 
-      <div className="space-y-4">
-        {flags.map(flag => (
-          <div key={flag.key} className="card p-6">
-            <div className="flex items-start justify-between gap-6">
-              {/* Info */}
-              <div className="space-y-1">
-                <div className="flex items-center gap-3">
-                  <h3 className="font-bold text-white">{flag.label_en}</h3>
-                  <span className="text-xs text-zinc-600 font-mono">{flag.key}</span>
-                </div>
-                {flag.label_ur && (
-                  <p className="text-sm text-zinc-500 font-urdu" dir="rtl">{flag.label_ur}</p>
-                )}
-                <p className="text-xs text-zinc-500 max-w-md">
-                  {flag.key === 'signals_enabled'
-                    ? 'When ON — subscribed members can view signals. When OFF — all members see a "coming soon" message instead.'
-                    : ''}
-                </p>
-                <p className="text-xs text-zinc-600">
-                  Last updated: {new Date(flag.updated_at).toLocaleString()}
-                </p>
-              </div>
-
-              {/* Toggle */}
-              <div className="flex flex-col items-end gap-2 flex-shrink-0">
-                <button
-                  onClick={() => handleToggle(flag)}
-                  disabled={saving === flag.key}
-                  className={`relative inline-flex h-7 w-14 items-center rounded-full transition-colors focus:outline-none focus:ring-2 focus:ring-gold/50 ${
-                    flag.value ? 'bg-gold' : 'bg-dark-300'
-                  } ${saving === flag.key ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer'}`}
-                  role="switch"
-                  aria-checked={flag.value}
-                >
-                  <span
-                    className={`inline-block h-5 w-5 transform rounded-full bg-white shadow-md transition-transform ${
-                      flag.value ? 'translate-x-8' : 'translate-x-1'
-                    }`}
-                  />
-                </button>
-                <span className={`text-xs font-bold ${flag.value ? 'text-emerald-400' : 'text-zinc-500'}`}>
-                  {flag.value ? 'ON' : 'OFF'}
+      <div style={{ display: 'flex', flexDirection: 'column', gap: '1px', border: '1px solid var(--color-line)' }}>
+        {flags.map((flag, i) => (
+          <div
+            key={flag.key}
+            style={{
+              display:        'flex',
+              alignItems:     'flex-start',
+              justifyContent: 'space-between',
+              gap:            '24px',
+              padding:        '24px',
+              background:     'var(--color-surface)',
+              borderTop:      i === 0 ? '2px solid var(--color-gold)' : '1px solid var(--color-line)',
+            }}
+          >
+            <div style={{ flex: 1, minWidth: 0 }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '6px' }}>
+                <h3 style={{ fontFamily: 'var(--font-display)', fontSize: 'var(--fs-h3)', fontWeight: 600, color: 'var(--color-text)', margin: 0 }}>
+                  {flag.label_en}
+                </h3>
+                <span style={{ fontFamily: 'var(--font-mono)', fontSize: 'var(--fs-mono-sm)', color: 'var(--color-text-faint)' }}>
+                  {flag.key}
                 </span>
-                {saved === flag.key && (
-                  <span className="text-xs text-emerald-400">✓ Saved</span>
-                )}
               </div>
+              {flag.label_ur && (
+                <p style={{ fontFamily: 'var(--font-urdu)', fontSize: '14px', color: 'var(--color-text-faint)', lineHeight: 2, marginBottom: '6px' }} dir="rtl">
+                  {flag.label_ur}
+                </p>
+              )}
+              <p style={{ fontFamily: 'var(--font-body)', fontSize: '12px', color: 'var(--color-text-faint)', maxWidth: '420px', lineHeight: 1.6 }}>
+                {flag.key === 'signals_enabled'
+                  ? 'When ON — subscribed members can view signals. When OFF — all members see a coming soon message.'
+                  : ''}
+              </p>
+              <p style={{ fontFamily: 'var(--font-mono)', fontSize: 'var(--fs-mono-sm)', color: 'var(--color-text-faint)', marginTop: '8px' }}>
+                Updated: {new Date(flag.updated_at).toLocaleString('en-GB')}
+              </p>
+            </div>
+
+            <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: '8px', flexShrink: 0 }}>
+              {/* Square toggle track */}
+              <button
+                onClick={() => handleToggle(flag)}
+                disabled={saving === flag.key}
+                role="switch"
+                aria-checked={flag.value}
+                aria-label={`Toggle ${flag.label_en}`}
+                style={{
+                  position:   'relative',
+                  width:      '52px',
+                  height:     '28px',
+                  background: flag.value ? 'var(--color-gold)' : 'var(--color-navy)',
+                  border:     '1px solid var(--color-line-hi)',
+                  cursor:     saving === flag.key ? 'not-allowed' : 'pointer',
+                  opacity:    saving === flag.key ? 0.5 : 1,
+                  transition: 'background 200ms ease',
+                  flexShrink: 0,
+                }}
+              >
+                <span style={{
+                  position:   'absolute',
+                  top:        '3px',
+                  left:       flag.value ? '26px' : '3px',
+                  width:      '20px',
+                  height:     '20px',
+                  background: 'var(--color-text)',
+                  transition: 'left 200ms ease',
+                }} />
+              </button>
+              <span style={{ fontFamily: 'var(--font-display)', fontSize: 'var(--fs-label)', fontWeight: 600, letterSpacing: '0.1em', color: flag.value ? 'var(--color-gain)' : 'var(--color-text-faint)' }}>
+                {flag.value ? 'ON' : 'OFF'}
+              </span>
+              {saved === flag.key && (
+                <span style={{ fontFamily: 'var(--font-display)', fontSize: 'var(--fs-label)', color: 'var(--color-gain)', letterSpacing: '0.08em' }}>
+                  ✓ Saved
+                </span>
+              )}
             </div>
           </div>
         ))}
 
         {flags.length === 0 && (
-          <div className="card p-8 text-center text-zinc-500">
+          <div style={{ padding: '64px 24px', textAlign: 'center', background: 'var(--color-surface)', fontFamily: 'var(--font-body)', fontSize: 'var(--fs-body-sm)', color: 'var(--color-text-faint)' }}>
             No feature flags found. Run the database schema to seed them.
           </div>
         )}

@@ -52,16 +52,16 @@ export function TranslationProvider({ children }: { children: ReactNode }) {
   const t = useCallback(
     (key: string): string => {
       const parts = key.split('.')
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      let node: any = translations
+      let node: Record<string, unknown> = translations as Record<string, unknown>
       for (const part of parts) {
-        node = node?.[part]
-        if (node === undefined) return key
+        const next = node?.[part]
+        if (next === undefined) return key
+        node = next as Record<string, unknown>
       }
       if (typeof node === 'object' && node !== null) {
-        return node[locale] ?? node['en'] ?? key
+        return (node as Record<string, string>)[locale] ?? (node as Record<string, string>)['en'] ?? key
       }
-      return key
+      return typeof node === 'string' ? node : key
     },
     [locale]
   )

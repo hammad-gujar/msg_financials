@@ -1,0 +1,33 @@
+# MSG Financials
+> A financial education and trading signals platform based in Mandi Bahauddin, Pakistan.
+
+## About
+MSG Financials provides professional-grade trading signals, market analysis, and financial education courses. Members receive daily signals for Forex, Gold (XAUUSD), and Commodities markets. Founded by Muhammad Saad with 5+ years of professional trading experience.
+
+## Public Content
+- / — Homepage with platform overview, services, and live market tools
+- /blog — Market analysis, trading guides, financial education articles (Gold, Forex, Commodities)
+- /courses — Trading courses for beginner to intermediate traders (online and physical)
+- /subscribe — Membership subscription (monthly and yearly plans)
+
+## Member Content (authentication required)
+- /dashboard — Member profile, subscription status, and account management
+- /signals — Live trading signals for Gold, Forex, and Commodities
+
+## Do Not Index
+- /admin — Internal admin panel
+- /api — API endpoints
+
+## Contact
+Located in Mandi Bahauddin, Punjab, Pakistan.
+WhatsApp and call inquiries accepted.
+
+## Services
+- Daily trading signals: Gold (XAUUSD), EUR/USD, GBP/USD, USD/JPY, Oil (USOIL)
+- Live market tools: TradingView charts, market hours clock, economic calendar
+- Financial education: beginner to professional trading courses
+- Copy trading: managed trading via master account
+- Live mentorship from certified trading educator
+
+## Signal Format
+Each signal includes: entry price, stop loss, take profit levels (1 and 2), asset name, direction (buy/sell), status (active/closed), and result (win/loss/breakeven).

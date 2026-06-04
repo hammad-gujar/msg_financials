@@ -1,8 +1,13 @@
+import type { Metadata } from 'next'
 import { createClient }   from '@/lib/supabase/server'
 import { redirect }       from 'next/navigation'
 import { Navbar }         from '@/components/layout/Navbar'
 import { Footer }         from '@/components/layout/Footer'
 import { SignalsFeed }    from '@/components/member/SignalsFeed'
+
+export const metadata: Metadata = {
+  robots: { index: false, follow: false },
+}
 import { SignalsGate }    from '@/components/member/SignalsGate'
 import type { Signal }    from '@/lib/supabase/types'
 
